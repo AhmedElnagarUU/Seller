@@ -65,12 +65,14 @@ category name, price. The whole card is a link to `/themes/<slug>`.
 | `/themes/[slug]` | `getPublishedThemeBySlug(slug)` → `ThemeDetailDTO` or `notFound()`; `listVersionsForTheme(themeId)`; for a logged-in user: `hasActiveOwnership`, `isFavorite` | Left: gallery (cover large + thumbnails, clicking a thumbnail shows it; client component `ThemeGallery`). Right: name (h1), tagline, price, category link, "Version <x> · Updated <date>", requirements list ("WordPress <min>+", "PHP <min>+", "Tested up to WordPress <x>"). Buttons: owner → ButtonLink "Download" → `/account/themes`; otherwise ButtonLink "Buy now" → `/checkout/<slug>`; ButtonAnchor secondary "Live demo" → `demoUrl`, opened in a new tab (`target="_blank" rel="noopener noreferrer"`, D-153; only when `demoUrl`); `FavoriteButton`. Below: sections "Description" (react-markdown, no raw HTML), "Features" (list, hidden when empty), "Changelog" (each version: "<version> — <date>" + changes as `Badge` type + text). | — |
 | `/about`, `/terms`, `/privacy`, `/refund-policy`, `/license` | Markdown file `src/content/<page>.md` read with `fs` at build time | Heading + react-markdown. The owner writes the texts; the task creates each file with a short placeholder paragraph and the heading. | — |
 | `/contact` | `env.SUPPORT_EMAIL` | Heading "Contact", Text "Questions before or after buying? Email us at <SUPPORT_EMAIL> and we usually reply within 1–2 business days.", `mailto:` link. Logged-in customers also see TextLink "Send feedback" → `/account/feedback`. | — |
+| `/blog?page=` | `listPublishedPosts({ page })` → `{ items: BlogPostCardDTO[], page, totalPages, total }` | Heading "Blog". Grid of cards: cover (or the placeholder pattern), title (link), date (`formatDate`), excerpt. `Pagination` when `totalPages > 1` (10 per page). Metadata title `Blog · Theme Store`. | "No posts yet." |
+| `/blog/[slug]` | `getPublishedPostBySlug(slug)` or `notFound()` | Cover image, Heading = title, date, `MarkdownText` body, TextLink "← All posts" → `/blog`. Metadata: title `<title> · Theme Store`, description = excerpt. | — |
 
 **Search rules (D-115):** `q` is trimmed; empty = no search. Escape regex characters, then case-insensitive
 "contains" on `name` **or** `tagline`. `category` is a slug; unknown slug = no category filter.
 Sort `newest` = `publishedAt` desc, `best` = `stats.salesCount` desc then `publishedAt` desc, price sorts then `publishedAt` desc.
 
-**SEO files:** `app/sitemap.ts` (home, `/themes`, every category, every published theme, the 6 info pages; `APP_URL`
+**SEO files:** `app/sitemap.ts` (home, `/themes`, every category, every published theme, `/blog` and every published post, the 6 info pages; `APP_URL`
 as base) and `app/robots.ts` (allow all, disallow `/account`, `/admin`, `/checkout`, `/api`; sitemap URL).
 Theme page `generateMetadata`: title = theme name, description = tagline, `openGraph.images` = cover URL.
 
@@ -98,7 +100,7 @@ horizontal scroll row above the content. **Admins see the same pages** plus a Te
 ## 5. Admin pages
 
 Every admin page and action calls `requireAdmin()` (non-admins get 404). Shell: `AdminShell` with menu:
-Dashboard `/admin`, Themes `/admin/themes`, Categories `/admin/categories`, Orders `/admin/orders`,
+Dashboard `/admin`, Themes `/admin/themes`, Categories `/admin/categories`, Blog `/admin/blog`, Orders `/admin/orders`,
 Wallet payments `/admin/wallet-payments` (count badge of `submitted`), Customers `/admin/customers`,
 Coupons `/admin/coupons`, Notifications `/admin/notifications`, Feedback `/admin/feedback` (count badge of `new`),
 Activity `/admin/activity`, Settings `/admin/settings`, and TextLink "View store" → `/`.
@@ -115,6 +117,9 @@ Admin tables use `shared/ui/Table.tsx` (added by the first admin task: `Table`, 
 | `/admin/themes/[id]/versions/[versionId]` | version | Changes editor (07 §4.4). |
 | `/admin/categories` | `listCategoriesForAdmin` | Table: name, slug, theme count, sort order, TextLink "Edit". ButtonLink "New category". Empty: "No categories yet." |
 | `/admin/categories/new`, `/admin/categories/[id]` | category | `CategoryForm`: Name, Slug (auto-filled from the name while the slug field is untouched; client), Description, Sort order. Edit page also has Button danger "Delete category" (refused when it has themes, 03 §4). |
+| `/admin/blog` | `listPostsForAdmin` | Heading "Blog", ButtonLink "New post" → `/admin/blog/new`. Table: Title (link to edit), Status (`Badge`), Published (date or "—"), Updated. Newest `updatedAt` first, no pagination. Empty: "No posts yet." |
+| `/admin/blog/new` | — | `BlogPostForm` (Title, Slug, Excerpt, Body). On success redirect to `/admin/blog/<id>`. |
+| `/admin/blog/[id]` | `getPostById(id)` or `notFound()` | `BlogPostForm` (edit), publish panel ("Publish" / "Unpublish" and the current status), cover image section (upload / replace / remove, alt text), "Delete post" with a confirm step (D-157). |
 | `/admin/orders?method=&status=&from=&to=&page=` | `listOrdersForAdmin` | Filters: method (All / Card / Wallet), status (All / Paid / Partly refunded / Refunded), from/to dates (`type="date"`, UTC days). Table: date, customer (link), theme, method, total, status. |
 | `/admin/orders/[id]` | order | All amounts, coupon, customer, theme, provider ids, dates. Wallet + paid: Button danger "Mark as refunded" with confirm text "The customer loses access to the theme. Did you already send the money back?" (06 §7.6). |
 | `/admin/wallet-payments?tab=` | list | Tabs: Waiting for review (`submitted`, oldest first), Approved, Rejected, Waiting for payment, Cancelled. Table: submitted date, customer, theme, amount EGP, reference, TextLink "Review". |

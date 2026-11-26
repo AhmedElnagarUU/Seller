@@ -39,6 +39,14 @@ export function newThemeImageKey(themeId: string, type: ImageContentType): strin
   return `${themeImagePrefix(themeId)}${randomName()}.${imageExtension(type)}`;
 }
 
+export function blogCoverPrefix(postId: string): string {
+  return `blog/${postId}/`;
+}
+
+export function newBlogCoverKey(postId: string, type: ImageContentType): string {
+  return `${blogCoverPrefix(postId)}${randomName()}.${imageExtension(type)}`;
+}
+
 export function walletProofPrefix(walletPaymentId: string): string {
   return `wallet-proofs/${walletPaymentId}/`;
 }

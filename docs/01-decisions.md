@@ -171,6 +171,16 @@ When a decision changes, do not delete it. Mark it `REPLACED by D-xxx` and add a
 | D-060 | Theme demos are real WordPress sites, run **outside this codebase**. Recommended setup: one WordPress Multisite on a separate droplet, one sub-site per theme. | LOCKED |
 | D-061 | The store only stores a `demoUrl` per theme and shows it on a preview page (`/themes/[slug]/preview`) with a top bar and the demo in an iframe.                | REPLACED by D-153 |
 
+## Blog
+
+| ID    | Decision | Status |
+| ----- | -------- | ------ |
+| D-154 | The store has a **blog**. Only the admin writes posts. No comments, tags, blog categories, authors, scheduled publishing or rich-text editor in the MVP. | DEFAULT |
+| D-155 | A post body is **Markdown**, shown with the existing `MarkdownText` (no raw HTML). A post may have **one cover image** (JPG/PNG/WebP, max 3 MB) in the public bucket under `blog/<postId>/`, uploaded with the same presigned-PUT flow as theme images. | DEFAULT |
+| D-156 | A post is `draft` or `published`. `publishedAt` is set the **first** time it is published and kept after unpublish/republish. Drafts are never shown to visitors (`notFound()`). | DEFAULT |
+| D-157 | Deleting a post is permanent (after a confirm step) and also deletes its cover image from the bucket. Blog actions are not written to the activity log. | DEFAULT |
+| D-158 | Public pages: `/blog` (10 posts per page, newest `publishedAt` first) and `/blog/[slug]`. A "Blog" link is added to the store header and footer. Published posts are listed in `sitemap.xml`. | DEFAULT |
+
 ## Agent workflow
 
 | ID    | Decision                                                                                                    | Status |

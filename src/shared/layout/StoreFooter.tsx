@@ -3,6 +3,7 @@ import { Text } from "@/shared/ui/Text";
 import { TextLink } from "@/shared/ui/TextLink";
 
 const FOOTER_LINKS = [
+  { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
   { href: "/terms", label: "Terms" },

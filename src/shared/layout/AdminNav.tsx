@@ -10,6 +10,7 @@ const ADMIN_LINKS = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/themes", label: "Themes" },
   { href: "/admin/categories", label: "Categories" },
+  { href: "/admin/blog", label: "Blog" },
   { href: "/admin/orders", label: "Orders" },
   { href: "/admin/wallet-payments", label: "Wallet payments" },
   { href: "/admin/customers", label: "Customers" },

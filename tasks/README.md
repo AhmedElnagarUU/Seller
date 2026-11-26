@@ -25,6 +25,8 @@ Each task = one branch `task/T-XXX-short-name` = one Pull Request = one GitHub I
 | T-018 | Admin orders, refunds and dashboard | 00 §4.1, §4.4, 06 §7.6, 05 §5 | T-017 |
 | T-019 | Account overview and settings, info pages, demo preview, SEO | 05 §3–4 | T-018 |
 | T-020 | Production readiness: Docker, Caddy, deploy/backup scripts, health route, ensureDatabase | 11 | T-019 |
+| T-022 | Demo as an external link (remove the preview page) | 05 §3 | T-021 |
+| T-023 | Blog (public posts, managed from the admin panel) | 03 §21, 05 §3, §5 | T-022 |
 
 The order is strictly linear after T-004 on purpose: the implementing agent works on one task at a time, and each
 task can copy patterns from the ones before it.

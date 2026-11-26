@@ -88,6 +88,7 @@ settings        one document: wallet settings
 | `webhookEvents`                      | `WebhookEventModel`              | `features/payments/webhook-event.model.ts`         | us                                 |
 | `downloadLogs`                       | `DownloadLogModel`               | `features/downloads/download-log.model.ts`         | us                                 |
 | `settings`                           | `SettingsModel`                  | `features/settings/settings.model.ts`              | us                                 |
+| `blogPosts`                          | `BlogPostModel`                  | `features/blog/blog-post.model.ts`                 | us (section 21)                    |
 
 ---
 
@@ -721,3 +722,24 @@ One failed login or one sent auth email, kept only to enforce the limits of D-15
 - `{ kind: 1, email: 1, ip: 1, createdAt: -1 }`
 - `{ kind: 1, ip: 1, createdAt: -1 }`
 - `{ createdAt: 1 }` with `expireAfterSeconds: 86400` (deleted after 1 day)
+
+---
+
+## 21. `blogPosts` — `BlogPostModel` (D-154 to D-158, T-023)
+
+One blog post written by the admin. Timestamps on.
+
+| Field         | Type                     | Required | Rules |
+| ------------- | ------------------------ | -------- | ----- |
+| `title`       | string                   | yes      | 3–120 chars, trimmed. |
+| `slug`        | string                   | yes      | `slug` format (same as categories/themes). Unique. |
+| `excerpt`     | string                   | yes      | 10–300 chars. Shown on the list page and as the meta description. |
+| `body`        | string                   | yes      | Markdown, 1–50 000 chars. |
+| `status`      | `"draft" \| "published"` | yes      | Default `"draft"`. |
+| `publishedAt` | Date                     | nullable | Set on first publish only (D-156). |
+| `coverImage`  | `{ key, alt, width, height }` (`{ _id: false }`) | nullable | Same shape and rules as a theme image. `alt` 1–150 chars. Key under `blog/<postId>/`. |
+
+**Indexes**
+
+- `{ slug: 1 }` unique
+- `{ status: 1, publishedAt: -1 }`

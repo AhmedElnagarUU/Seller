@@ -15,6 +15,9 @@ export function StoreHeader({ accountSlot }: StoreHeaderProps) {
           <TextLink href="/themes" tone="muted">
             Themes
           </TextLink>
+          <TextLink href="/blog" tone="muted">
+            Blog
+          </TextLink>
         </nav>
         <div className="min-w-0">{accountSlot}</div>
       </div>
