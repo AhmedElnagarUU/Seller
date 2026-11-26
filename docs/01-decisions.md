@@ -162,13 +162,14 @@ When a decision changes, do not delete it. Mark it `REPLACED by D-xxx` and add a
 | D-150 | Our own limits on auth (security fix before launch, T-021): 5 failed logins per email + IP and 50 per IP in 15 minutes; 3 password-reset / verification emails per address per hour. Better Auth's router limits do not cover our server actions. The client IP comes from `cf-connecting-ip`, then `x-forwarded-for`. | DEFAULT |
 | D-151 | Security headers on every page (`src/shared/config/security-headers.ts`, wired in `next.config.ts`): `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: DENY`, `Permissions-Policy`; HSTS (1 year) on staging and production; no `X-Powered-By`. A Content-Security-Policy is not in the MVP (Next.js inline scripts need nonces); revisit after launch. | DEFAULT |
 | D-152 | Admin = an email in `ADMIN_EMAILS` **that is verified** (`isAdminUser`). Before this fix, registering with the admin address before the owner gave admin access. | LOCKED |
+| D-153 | The "Live demo" button opens the theme's `demoUrl` in a **new browser tab** (`target="_blank" rel="noopener noreferrer"`). There is no preview page and no iframe: the store keeps only the `demoUrl` link, which the admin sets in the theme form. Reason: simpler, and demo sites often block being framed. Replaces D-061. | LOCKED |
 
 ## Demos
 
 | ID    | Decision                                                                                                                                                       | Status |
 | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
 | D-060 | Theme demos are real WordPress sites, run **outside this codebase**. Recommended setup: one WordPress Multisite on a separate droplet, one sub-site per theme. | LOCKED |
-| D-061 | The store only stores a `demoUrl` per theme and shows it on a preview page (`/themes/[slug]/preview`) with a top bar and the demo in an iframe.                | LOCKED |
+| D-061 | The store only stores a `demoUrl` per theme and shows it on a preview page (`/themes/[slug]/preview`) with a top bar and the demo in an iframe.                | REPLACED by D-153 |
 
 ## Agent workflow
 

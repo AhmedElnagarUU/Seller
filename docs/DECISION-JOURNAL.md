@@ -61,6 +61,15 @@ simpler option, even when a bigger system would look more "complete".
 - **Why:** Matches what customers expect and what the payment providers can tell us.
 - **Refs:** D-011, D-014, D-105.
 
+### 2.6 Live demo opens in a new tab (changed 2026-11-23)
+- **Decision:** The "Live demo" button opens the theme's demo site in a new browser tab. The store no longer has a
+  preview page with the demo in an iframe; it only keeps the demo link (`demoUrl`), which the admin sets in the theme form.
+- **Why:** Simpler. Demo sites can be static HTML or WordPress hosted anywhere, and many sites refuse to be shown inside
+  another page, which broke the preview.
+- **Rejected:** The preview page with its own top bar and desktop/tablet/mobile switch (D-061, now replaced).
+- **Cost / watch out:** The device switch and the "Buy now" button on the demo page are gone; "Buy now" stays on the theme page.
+- **Refs:** D-153 (replaces D-061).
+
 ---
 
 ## 3. Payments
@@ -271,4 +280,4 @@ A review of the finished code found and fixed:
 3. **Production gets a tested git tag**, never "whatever is on the branch".
 4. **Keep your original theme zips** on your own computer.
 5. **Check the money really arrived** before approving a wallet payment.
-6. New decisions go into `01-decisions.md` (next number **D-153**) and, if they change the story, into this journal.
+6. New decisions go into `01-decisions.md` (next number **D-154**) and, if they change the story, into this journal.

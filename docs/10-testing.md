@@ -142,7 +142,7 @@ describe("startWalletPayment", () => {
 
 | # | Flow |
 |---|---|
-| 1 | Visitor searches, filters by category, opens a theme, opens the demo preview |
+| 1 | Visitor searches, filters by category, opens a theme, sees its "Live demo" link (opens in a new tab) |
 | 2 | Customer buys a theme with a coupon through the fake checkout → success page → downloads the zip |
 | 3 | Egyptian customer pays by wallet: uploads proof → admin approves → customer downloads |
 | 4 | Admin uploads a new version with "notify" → cron route is called → the owner sees the notification |

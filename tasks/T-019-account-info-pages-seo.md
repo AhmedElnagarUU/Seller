@@ -1,5 +1,7 @@
 # T-019: Account overview and settings, info pages, contact, demo preview, sitemap and robots
 
+> **Note (2026-11-23):** the demo preview part of this task was replaced by T-022 (D-153).
+
 ## Owner decisions (2026-11-19)
 
 These override the matching `[PLANNER ...]` notes below.

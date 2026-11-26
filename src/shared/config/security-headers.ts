@@ -8,8 +8,7 @@ export function securityHeaders(appEnv: AppEnv): Header[] {
   const headers: Header[] = [
     { key: "X-Content-Type-Options", value: "nosniff" },
     { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-    // No other site may show these pages in a frame (clickjacking). Our own preview page frames the theme's demo
-    // site, which is allowed: this header only limits who frames us.
+    // No other site may show these pages in a frame (clickjacking).
     { key: "X-Frame-Options", value: "DENY" },
     { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
   ];

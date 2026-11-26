@@ -51,7 +51,7 @@ test.describe("e2e storefront", () => {
     await mongoose.disconnect();
   });
 
-  test("a visitor filters by category, opens a theme and its live demo", async ({ page }) => {
+  test("a visitor filters by category, opens a theme and finds its live demo link", async ({ page }) => {
     await page.goto("/themes");
     await page.getByLabel("Category").selectOption({ label: FIRST_CATEGORY });
     await page.getByRole("button", { name: "Apply" }).click();
@@ -59,25 +59,13 @@ test.describe("e2e storefront", () => {
     await expect(page.getByRole("link", { name: new RegExp(SECOND_NAME) })).toHaveCount(0);
 
     await page.getByRole("link", { name: new RegExp(FIRST_NAME) }).click();
-    await page.getByRole("link", { name: "Live demo" }).click();
-
-    await expect(page).toHaveURL(/\/preview$/);
-    await expect(page.getByRole("link", { name: `← ${FIRST_NAME}` })).toBeVisible();
-    await expect(page.getByText("$29.00")).toBeVisible();
-    await expect(page.getByRole("link", { name: "Buy now" })).toBeVisible();
-    const frame = page.getByTitle(`${FIRST_NAME} live demo`);
-    await expect(frame).toBeVisible();
-
-    await page.getByRole("button", { name: "Mobile" }).click();
-    await expect.poll(async () => (await frame.boundingBox())?.width).toBe(375);
-    await page.getByRole("button", { name: "Tablet" }).click();
-    await expect.poll(async () => (await frame.boundingBox())?.width).toBe(768);
+    const demoLink = page.getByRole("link", { name: "Live demo" });
+    await expect(demoLink).toHaveAttribute("href", "https://example.com/demo");
+    await expect(demoLink).toHaveAttribute("target", "_blank");
+    await expect(demoLink).toHaveAttribute("rel", /noopener/);
   });
 
-  test("a theme without a demo URL has no preview", async ({ page }) => {
-    await page.goto(`/themes/${SECOND_SLUG}/preview`);
-    await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
-
+  test("a theme without a demo URL has no live demo link", async ({ page }) => {
     await page.goto(`/themes/${SECOND_SLUG}`);
     await expect(page.getByRole("heading", { name: SECOND_NAME })).toBeVisible();
     await expect(page.getByRole("link", { name: "Live demo" })).toHaveCount(0);

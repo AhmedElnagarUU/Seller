@@ -29,8 +29,7 @@ There are no other sellers and no other staff roles.
    - 20 themes per page.
 3. **Theme page:** screenshots, description, features, requirements (minimum WordPress and PHP version),
    current version, last update date, price, a **Changelog** tab, a **♥ Favorite** button, and a **Live Demo** button.
-4. **Live demo (`/themes/[slug]/preview`):** a thin top bar (theme name, price, **Buy** button,
-   desktop/tablet/mobile switch) with the real demo site underneath.
+4. **Live demo:** the **Live Demo** button opens the theme's demo site in a new browser tab (D-153).
 5. **Category page:** the theme list filtered to one category, with a **Follow category** button.
 
 ### 3.2 Account

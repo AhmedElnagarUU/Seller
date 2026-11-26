@@ -37,7 +37,7 @@ flowchart LR
     N -->|create products, discounts, checkouts| P
     N -->|send| E
     CR -->|/api/cron/process-notifications| N
-    C -->|live demo in iframe| W
+    C -->|live demo, new browser tab| W
 ```
 
 ---
@@ -48,7 +48,7 @@ flowchart LR
 flowchart TD
     V["Visitor opens the store"] --> B["Browse / search / filter by category"]
     B --> T["Theme page<br/>screenshots, changelog, price"]
-    T --> D["Live demo preview"]
+    T --> D["Live demo (new browser tab)"]
     T --> BUY["Click Buy"]
     D --> BUY
     BUY --> L{"Logged in and<br/>email verified?"}
