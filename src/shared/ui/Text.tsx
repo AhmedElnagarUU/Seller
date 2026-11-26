@@ -29,7 +29,7 @@ const TONE_CLASSES: Record<TextTone, string> = {
 
 const WEIGHT_CLASSES: Record<TextWeight, string> = {
   normal: "font-normal",
-  bold: "font-bold",
+  bold: "font-semibold",
 };
 
 export function Text({
@@ -43,6 +43,7 @@ export function Text({
   return (
     <Tag
       className={clsx(
+        "break-words",
         SIZE_CLASSES[size],
         TONE_CLASSES[tone],
         WEIGHT_CLASSES[weight],

@@ -14,7 +14,7 @@ export function ProofImage({ src, alt }: ProofImageProps) {
       width={1200}
       height={1200}
       unoptimized
-      className="border-border h-auto w-full rounded-md border"
+      className="border-border h-auto w-full max-w-full rounded-lg border"
     />
   );
 }

@@ -13,7 +13,7 @@ export function Pagination({ page, totalPages, buildHref }: PaginationProps) {
   if (totalPages <= 1) return null;
   return (
     <nav aria-label="Pagination">
-      <Inline gap="md" justify="center">
+      <Inline gap="md" justify="center" wrap>
         {page > 1 ? (
           <ButtonLink href={buildHref(page - 1)} variant="secondary" size="sm">
             Previous

@@ -24,5 +24,5 @@ const ALIGN_CLASSES: Record<StackAlign, string> = {
 };
 
 export function Stack({ gap = "md", align = "stretch", children }: StackProps) {
-  return <div className={clsx("flex flex-col", GAP_CLASSES[gap], ALIGN_CLASSES[align])}>{children}</div>;
+  return <div className={clsx("flex min-w-0 flex-col", GAP_CLASSES[gap], ALIGN_CLASSES[align])}>{children}</div>;
 }

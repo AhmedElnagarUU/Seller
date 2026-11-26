@@ -14,7 +14,7 @@ type FileFieldProps = {
 };
 
 const INPUT_CLASSES =
-  "w-full rounded-md border bg-background px-3 py-2 text-base text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50";
+  "w-full rounded-lg border bg-surface px-4 py-2.5 text-base text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50";
 
 export function FileField({ label, name, accept, disabled, hint, errors = [], id, onChange }: FileFieldProps) {
   const generatedId = useId();
@@ -25,7 +25,7 @@ export function FileField({ label, name, accept, disabled, hint, errors = [], id
   const describedBy = [hint ? hintId : null, hasErrors ? errorsId : null].filter(Boolean).join(" ");
 
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex min-w-0 flex-col gap-1">
       <label htmlFor={fieldId} className="text-text text-sm font-medium">
         {label}
       </label>

@@ -1,46 +1,66 @@
 :root {
-  --color-background: #ffffff;
-  --color-surface: #f8fafc;
-  --color-text: #0f172a;
-  --color-text-muted: #64748b;
-  --color-border: #e2e8f0;
-  --color-primary: #4f46e5;
+  --color-background: #f4efe8;
+  --color-surface: #faf7f2;
+  --color-surface-muted: #f0ebe3;
+  --color-text: #1f2a22;
+  --color-text-muted: #7a8279;
+  --color-border: #ddd3c7;
+  --color-border-strong: #c9bdaf;
+  --color-primary: #6b7f6e;
+  --color-primary-hover: #5c6f5f;
   --color-primary-foreground: #ffffff;
-  --color-accent: #7c3aed;
-  --color-success: #16a34a;
-  --color-warning: #d97706;
-  --color-danger: #dc2626;
-  --color-focus: #6366f1;
+  --color-primary-soft: #d9e1d9;
+  --color-accent: #a7b8a7;
+  --color-success: #5e8a68;
+  --color-success-soft: #e3ede2;
+  --color-warning: #b8894a;
+  --color-warning-soft: #f7eddd;
+  --color-danger: #b5574f;
+  --color-danger-soft: #f7e4e2;
+  --color-focus: #6b7f6e;
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-heading: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans:
+    var(--font-inter, ui-sans-serif), system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading:
+    var(--font-inter, ui-sans-serif), system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
 
-  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.06);
-  --shadow-md: 0 4px 12px -2px rgb(15 23 42 / 0.12);
+  --shadow-sm:
+    0 1px 2px 0 rgb(60 50 40 / 0.04),
+    0 2px 8px rgb(60 50 40 / 0.04);
+  --shadow-md: 0 8px 24px -6px rgb(60 50 40 / 0.1);
 }
 
 @theme inline {
   --color-background: var(--color-background);
   --color-surface: var(--color-surface);
+  --color-surface-muted: var(--color-surface-muted);
   --color-text: var(--color-text);
   --color-text-muted: var(--color-text-muted);
   --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
   --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
   --color-primary-foreground: var(--color-primary-foreground);
+  --color-primary-soft: var(--color-primary-soft);
   --color-accent: var(--color-accent);
   --color-success: var(--color-success);
+  --color-success-soft: var(--color-success-soft);
   --color-warning: var(--color-warning);
+  --color-warning-soft: var(--color-warning-soft);
   --color-danger: var(--color-danger);
+  --color-danger-soft: var(--color-danger-soft);
   --color-focus: var(--color-focus);
   --font-sans: var(--font-sans);
   --font-heading: var(--font-heading);
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);
+  --radius-full: var(--radius-full);
   --shadow-sm: var(--shadow-sm);
   --shadow-md: var(--shadow-md);
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import { Inline } from "@/shared/layout/Inline";
 import { AccountMenu } from "@/features/auth/components/AccountMenu";
 import { getCurrentUser } from "@/features/auth/session";
@@ -12,11 +13,17 @@ export const metadata: Metadata = {
   title: "Theme Store",
 };
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();
   const unreadCount = user ? await countUnreadNotifications(user.id) : 0;
   return (
-    <html lang="en">
+    <html lang="en" className={inter.variable}>
       <body className="bg-background text-text flex min-h-screen flex-col font-sans antialiased">
         <StoreHeader
           accountSlot={

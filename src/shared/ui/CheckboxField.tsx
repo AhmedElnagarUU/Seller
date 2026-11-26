@@ -28,8 +28,8 @@ export function CheckboxField({
   const describedBy = [hint ? hintId : null, hasErrors ? errorsId : null].filter(Boolean).join(" ");
 
   return (
-    <div className="flex flex-col gap-1">
-      <div className="flex items-center gap-2">
+    <div className="flex min-w-0 flex-col gap-1">
+      <div className="flex min-w-0 items-center gap-2">
         <input
           id={fieldId}
           name={name}
@@ -38,7 +38,7 @@ export function CheckboxField({
           defaultChecked={defaultChecked}
           aria-invalid={hasErrors ? true : undefined}
           aria-describedby={describedBy || undefined}
-          className="border-border accent-primary focus-visible:outline-focus size-4 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="border-border-strong accent-primary focus-visible:outline-focus size-4 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2"
         />
         <label htmlFor={fieldId} className="text-text text-sm">
           {label}

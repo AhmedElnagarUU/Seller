@@ -1,2 +1,10 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+
+@layer base {
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+}

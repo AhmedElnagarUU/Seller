@@ -36,7 +36,7 @@ const JUSTIFY_CLASSES: Record<InlineJustify, string> = {
 export function Inline({ gap = "md", align = "center", justify = "start", wrap = false, children }: InlineProps) {
   return (
     <div
-      className={clsx("flex", GAP_CLASSES[gap], ALIGN_CLASSES[align], JUSTIFY_CLASSES[justify], wrap && "flex-wrap")}
+      className={clsx("flex min-w-0", GAP_CLASSES[gap], ALIGN_CLASSES[align], JUSTIFY_CLASSES[justify], wrap && "flex-wrap")}
     >
       {children}
     </div>

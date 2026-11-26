@@ -18,7 +18,7 @@ type TextFieldProps = {
 };
 
 const INPUT_CLASSES =
-  "w-full rounded-md border bg-background px-3 py-2 text-base text-text placeholder:text-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
+  "w-full rounded-full border bg-surface px-5 py-2.5 text-base text-text placeholder:text-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 export function TextField({
   label,
@@ -42,7 +42,7 @@ export function TextField({
   const describedBy = [hint ? hintId : null, hasErrors ? errorsId : null].filter(Boolean).join(" ");
 
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex min-w-0 flex-col gap-1">
       <label htmlFor={fieldId} className="text-text text-sm font-medium">
         {label}
       </label>

@@ -19,7 +19,7 @@ const ACCOUNT_LINKS = [
 const NOTIFICATIONS_HREF = "/account/notifications";
 
 const LINK_CLASSES =
-  "rounded-sm whitespace-nowrap hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
+  "flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-sm whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 type AccountNavProps = {
   isAdmin: boolean;
@@ -33,7 +33,7 @@ export function AccountNav({ isAdmin, unreadNotificationCount = 0 }: AccountNavP
   return (
     <nav
       aria-label="Account"
-      className="flex gap-4 overflow-x-auto lg:w-48 lg:shrink-0 lg:flex-col lg:overflow-visible"
+      className="border-border bg-surface flex flex-col gap-1 rounded-lg border p-2 shadow-sm"
     >
       {ACCOUNT_LINKS.map((link) => {
         const isCurrent = pathname === link.href;
@@ -42,7 +42,12 @@ export function AccountNav({ isAdmin, unreadNotificationCount = 0 }: AccountNavP
             key={link.href}
             href={link.href}
             aria-current={isCurrent ? "page" : undefined}
-            className={clsx(LINK_CLASSES, isCurrent ? "text-primary font-bold" : "text-text-muted hover:text-text")}
+            className={clsx(
+              LINK_CLASSES,
+              isCurrent
+                ? "bg-primary text-primary-foreground font-medium shadow-sm"
+                : "text-text-muted hover:bg-primary-soft hover:text-text",
+            )}
           >
             {link.label}
             {link.href === NOTIFICATIONS_HREF && unreadNotificationCount > 0 ? (
@@ -54,7 +59,11 @@ export function AccountNav({ isAdmin, unreadNotificationCount = 0 }: AccountNavP
           </Link>
         );
       })}
-      {isAdmin ? <TextLink href="/admin">Admin panel</TextLink> : null}
+      {isAdmin ? (
+        <span className="flex min-h-11 items-center px-4 py-2">
+          <TextLink href="/admin">Admin panel</TextLink>
+        </span>
+      ) : null}
     </nav>
   );
 }
