@@ -38,7 +38,7 @@ export function CheckboxField({
           defaultChecked={defaultChecked}
           aria-invalid={hasErrors ? true : undefined}
           aria-describedby={describedBy || undefined}
-          className="border-border-strong accent-primary focus-visible:outline-focus size-4 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="border-border-strong bg-surface accent-primary focus-visible:outline-focus size-4 rounded-sm border focus-visible:outline-2 focus-visible:outline-offset-2"
         />
         <label htmlFor={fieldId} className="text-text text-sm">
           {label}

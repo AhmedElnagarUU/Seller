@@ -11,7 +11,7 @@ import { listActivity } from "@/features/activity/activity.service";
 import { requireAdmin } from "@/features/auth/session";
 
 export const metadata: Metadata = {
-  title: "Activity · Theme Store",
+  title: "Activity · Bochke",
   robots: { index: false },
 };
 

@@ -11,7 +11,7 @@ import { feedbackSearchParamsSchema } from "@/features/feedback/feedback.schemas
 import { listFeedbackForAdmin } from "@/features/feedback/feedback.service";
 
 export const metadata: Metadata = {
-  title: "Feedback · Theme Store",
+  title: "Feedback · Bochke",
   robots: { index: false },
 };
 

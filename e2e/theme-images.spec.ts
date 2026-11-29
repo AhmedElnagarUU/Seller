@@ -57,24 +57,24 @@ test.describe("e2e theme images", () => {
     await loginAs(page, ADMIN_EMAIL);
     await page.goto(`/admin/themes/${imagedThemeId}`);
 
-    await uploadPng(page, "first.png", 800, 600);
+    await uploadPng(page, "first.png", 1376, 768);
     await expect(page.getByLabel("Alt text for image 1")).toBeVisible();
     await expect(page.getByText("Cover", { exact: true })).toHaveCount(1);
     const afterFirst = await imagesOf(imagedThemeId);
     expect(afterFirst).toHaveLength(1);
-    expect(afterFirst[0]?.width).toBe(800);
-    expect(afterFirst[0]?.height).toBe(600);
+    expect(afterFirst[0]?.width).toBe(1376);
+    expect(afterFirst[0]?.height).toBe(768);
     expect(afterFirst[0]?.key.startsWith(`theme-images/${imagedThemeId}/`)).toBe(true);
 
-    await uploadPng(page, "second.png", 640, 480);
+    await uploadPng(page, "second.png", 2752, 1536);
     await expect(page.getByLabel("Alt text for image 2")).toBeVisible();
 
     await page.getByRole("button", { name: "Move image 2 up" }).click();
-    await expect.poll(async () => (await imagesOf(imagedThemeId)).map((image) => image.width)).toEqual([640, 800]);
+    await expect.poll(async () => (await imagesOf(imagedThemeId)).map((image) => image.width)).toEqual([2752, 1376]);
 
     await expect(page.getByRole("button", { name: "Remove image 1" })).toBeEnabled();
     await page.getByRole("button", { name: "Remove image 1" }).click();
-    await expect.poll(async () => (await imagesOf(imagedThemeId)).map((image) => image.width)).toEqual([800]);
+    await expect.poll(async () => (await imagesOf(imagedThemeId)).map((image) => image.width)).toEqual([1376]);
   });
 
   test("admin saves an alt text", async ({ page }) => {
@@ -95,7 +95,7 @@ test.describe("e2e theme images", () => {
 
     await uploadPng(page, "small.png", 100, 100);
 
-    await expect(page.getByText("Images must be 400 to 6000 pixels wide and high.")).toBeVisible();
+    await expect(page.getByText("Images must be 300 to 6000 pixels wide and high.")).toBeVisible();
     expect(await imagesOf(smallThemeId)).toHaveLength(0);
   });
 

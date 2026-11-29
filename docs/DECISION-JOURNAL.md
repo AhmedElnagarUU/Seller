@@ -195,11 +195,13 @@ A review of the finished code found and fixed:
 - **Why:** Large zips don't load our small server; private zips cannot be shared by link; changing provider or CDN
   needs no database change.
 - **Provider:** Cloudflare R2 in production and staging — **downloads cost nothing** (no egress fees).
-- **Limits:** 30 downloads per customer per hour; images JPG/PNG/WebP up to 3 MB and 400–6000 px; zips up to 200 MB.
+- **Limits:** 30 downloads per customer per hour; images JPG/PNG/WebP up to 3 MB and 300–6000 px; zips up to 200 MB.
 - **Changed during the build:** local development and CI first used MinIO. Its Docker images can no longer be
   downloaded (also on GitHub), so they were replaced by an S3 stand-in (moto). It is for testing only; real uploads
   are checked on staging with R2.
 - **Refs:** D-049 – D-059, D-054 (updated), Q-011.
+- **Theme image size (2026-11-29):** the owner chose **1376 x 768 px (43:24)** for every theme image. The store shows them
+  in a 43:24 frame; the admin form suggests this size. Other sizes are still accepted and cropped (D-169).
 
 ---
 

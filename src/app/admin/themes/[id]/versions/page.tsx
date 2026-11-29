@@ -13,7 +13,7 @@ import { versionsPageSearchParamsSchema } from "@/features/versions/version.sche
 import { listVersionsForAdmin } from "@/features/versions/version.service";
 
 export const metadata: Metadata = {
-  title: "Versions · Theme Store",
+  title: "Versions · Bochke",
   robots: { index: false },
 };
 

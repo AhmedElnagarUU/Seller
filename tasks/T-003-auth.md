@@ -21,7 +21,7 @@ dependencies: `better-auth` 1.7.17, `mongodb` 7.8.0 (same as inside mongoose, D-
 | `ADMIN_EMAILS` | comma-separated; trim + lowercase each; each a valid email; at least 1 → **`string[]`** | `admin@example.com` |
 | `EMAIL_TRANSPORT` | `"resend" \| "console"` | `console` |
 | `RESEND_API_KEY` | optional string; **required when `EMAIL_TRANSPORT=resend`** | (empty) |
-| `EMAIL_FROM` | non-empty | `Theme Store <hello@example.com>` |
+| `EMAIL_FROM` | non-empty | `Bochke <hello@example.com>` |
 | `SUPPORT_EMAIL` | email | `support@example.com` |
 
 Extra rule in `env.ts` (`superRefine`): `EMAIL_TRANSPORT=console` with `NODE_ENV=production` → error
@@ -73,7 +73,7 @@ auth "repository"). Actions call `auth.service.ts`, never `auth.api` directly.
 
 ```ts
 betterAuth({
-  appName: "Theme Store",
+  appName: "Bochke",
   secret: env.BETTER_AUTH_SECRET,
   baseURL: env.BETTER_AUTH_URL,
   database: mongodbAdapter(getMongoClient().db(), { client: getMongoClient() }),

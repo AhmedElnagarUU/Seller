@@ -15,6 +15,14 @@ export function formatPrice(amount: number, currency: Currency): string {
   return `${formatter.format(units)} EGP`;
 }
 
+const PERCENT_FACTOR = 100;
+
+// The "Save N%" number (rounded down), or null when there is no discount to show.
+export function discountPercent(priceCents: number, compareAtPriceCents: number | null): number | null {
+  if (compareAtPriceCents === null || compareAtPriceCents <= priceCents) return null;
+  return Math.floor(((compareAtPriceCents - priceCents) / compareAtPriceCents) * PERCENT_FACTOR);
+}
+
 const RATE_HUNDREDTHS_FACTOR = 100;
 const RATE_DIVISOR = 10_000;
 

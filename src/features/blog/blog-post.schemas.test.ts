@@ -20,7 +20,9 @@ describe("postInputSchema", () => {
     const result = postInputSchema.safeParse({ title: "Hi", slug: "Bad Slug", excerpt: "123456789", body: "" });
 
     expect(result.success).toBe(false);
-    const messages = Object.fromEntries((result.error?.issues ?? []).map((issue) => [String(issue.path[0]), issue.message]));
+    const messages = Object.fromEntries(
+      (result.error?.issues ?? []).map((issue) => [String(issue.path[0]), issue.message]),
+    );
     expect(messages).toEqual({
       title: "Use 3 to 120 characters.",
       slug: "Use lowercase letters, numbers and dashes.",

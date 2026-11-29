@@ -11,6 +11,7 @@ import { NotificationModel } from "@/features/notifications/notification.model";
 import { OrderModel } from "@/features/orders/order.model";
 import { OwnershipModel } from "@/features/ownerships/ownership.model";
 import { WebhookEventModel } from "@/features/payments/webhook-event.model";
+import { ProjectRequestModel } from "@/features/projects/project-request.model";
 import { SettingsModel } from "@/features/settings/settings.model";
 import { ThemeModel } from "@/features/themes/theme.model";
 import { UserModel } from "@/features/users/user.model";
@@ -39,6 +40,7 @@ export const ALL_MODELS: ModelToBuild[] = [
   OrderModel,
   OwnershipModel,
   WebhookEventModel,
+  ProjectRequestModel,
   SettingsModel,
   ThemeModel,
   UserModel,

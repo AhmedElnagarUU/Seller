@@ -131,7 +131,7 @@ export type AccountOverviewDTO = {
 
 ### Page `/account` (replaces the temporary page)
 
-`requireUser("/account")`. `metadata`: title `Account · Theme Store`, `robots: { index: false }`. Inside `Stack gap="lg"`:
+`requireUser("/account")`. `metadata`: title `Account · Bochke`, `robots: { index: false }`. Inside `Stack gap="lg"`:
 1. Heading level 1 `Hi <name>`. **The overview heading:** 05 gives no title for this page; keep `Hi <name>` because `e2e/auth.spec.ts` (T-003) looks for the text `Hi <name>` after logging in, and that file must not change.
 2. When `!user.emailVerified`: `Alert tone="warning"` with the text `Please confirm your email address.` followed by `TextLink` "Confirm email" → `/verify-email` (same markup as the temporary page).
 3. A `Grid columns={3}` of stat `Card`s (label in `Text tone="muted"`, number in `Text size="lg" weight="bold"`): "Themes owned" (`ownedCount`), "Unread notifications" (`unreadCount`), and — only when `openWalletPayments !== null` — "Wallet payments waiting" (`openWalletPayments`).
@@ -208,7 +208,7 @@ Use `validationFailure`, `failureFrom` like `auth.actions.ts`.
 
 ### Page `/account/settings`
 
-`requireUser("/account/settings")`, `getAccountSettings(user.id)` (`null` → `notFound()`). `metadata`: title `Settings · Theme Store`, `robots: { index: false }`. Heading level 1 "Settings". Four `Card`s in a `Stack gap="lg"`, each with its own Heading level 2 and its own form (05 §4):
+`requireUser("/account/settings")`, `getAccountSettings(user.id)` (`null` → `notFound()`). `metadata`: title `Settings · Bochke`, `robots: { index: false }`. Heading level 1 "Settings". Four `Card`s in a `Stack gap="lg"`, each with its own Heading level 2 and its own form (05 §4):
 1. **Profile** (`ProfileForm`): `TextField` "Name", `SelectField` "Country" (options `getCountryOptions()`, `defaultValue` = current country, placeholder "Choose your country"), the e-mail shown read-only as `Text` `Email: <email>`, `SubmitButton` "Save changes" (19-C) / `"Saving…"`; success `Alert` with the message.
 2. **Password** (`PasswordForm`) — rendered **only when `hasPassword`**: `TextField type="password"` "Current password" (`autoComplete="current-password"`), "New password" (`autoComplete="new-password"`, hint `"At least 8 characters."`), "Confirm password"; `SubmitButton` "Change password" / `"Saving…"`; success `Alert` `Your password was changed.`.
 3. **Email notifications** (`EmailPreferencesForm`): four `CheckboxField`s with exactly these labels — "New versions of themes I own", "New versions of themes I favorited", "New themes in categories I follow", "Announcements from the store" — one `SubmitButton` "Save" / `"Saving…"`. Payment and feedback-reply e-mails are not listed (they cannot be turned off, 00 §3.7).
@@ -247,16 +247,16 @@ Files `src/content/<slug>.md`: exactly the paragraph above followed by a newline
 
 Five pages `src/app/<slug>/page.tsx`, same shape (example `about`):
 ```tsx
-export async function generateMetadata(): Promise<Metadata> { return { title: "About · Theme Store" }; }
+export async function generateMetadata(): Promise<Metadata> { return { title: "About · Bochke" }; }
 export default async function AboutPage() {
   const page = await getInfoPage("about");
   if (!page) notFound();
   return <InfoPage page={page} />;
 }
 ```
-Titles `"<title> · Theme Store"` from `INFO_PAGES`.
+Titles `"<title> · Bochke"` from `INFO_PAGES`.
 
-**`/contact`** — no data service; `env.SUPPORT_EMAIL`. `metadata` title `Contact · Theme Store`. `PageContainer width="narrow"`, Heading level 1 "Contact", and
+**`/contact`** — no data service; `env.SUPPORT_EMAIL`. `metadata` title `Contact · Bochke`. `PageContainer width="narrow"`, Heading level 1 "Contact", and
 `<Text>Questions before or after buying? Email us at <TextLink href={"mailto:" + SUPPORT_EMAIL}>{SUPPORT_EMAIL}</TextLink> and we usually reply within 1–2 business days.</Text>`.
 When logged in (`getCurrentUser()` not null) also `TextLink` "Send feedback" → `/account/feedback`.
 
@@ -277,7 +277,7 @@ Alternative: move every store, account, admin and auth page into a `(store)` rou
 
 ### Page `/themes/[slug]/preview`
 
-`getPublishedThemeBySlug(slug)`; `null` or `demoUrl === null` → `notFound()`. `generateMetadata`: title `<theme name> live demo · Theme Store`.
+`getPublishedThemeBySlug(slug)`; `null` or `demoUrl === null` → `notFound()`. `generateMetadata`: title `<theme name> live demo · Bochke`.
 Renders `DemoPreview` (`"use client"`, props `themeName`, `themeSlug`, `priceCents`, `demoUrl`):
 - `PreviewBar` with an `Inline justify="between" wrap`: `TextLink` `← <name>` → `/themes/<slug>`; `Text` price (`formatPrice(priceCents, "usd")`); device switch = three `Button size="sm"` "Desktop", "Tablet", "Mobile" (state `"desktop" | "tablet" | "mobile"`, default desktop; the selected one `variant="primary"`, the others `"secondary"`); `ButtonLink size="sm"` "Buy now" → `/checkout/<slug>`.
 - Under the bar, `<div className="min-h-0 flex-1">` containing `EmbedFrame` with `src={demoUrl}`, `title={`${themeName} live demo`}`, `width` = the selected device. (The frame area fills the rest of the window.)

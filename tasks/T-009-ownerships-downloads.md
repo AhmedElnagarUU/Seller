@@ -198,7 +198,7 @@ the current page (`pathname` equals the href; for `/account` only an exact match
 Do not change `src/app/account/page.tsx` (a later task replaces it).
 
 Page `/account/themes` (05 §4): `requireUser("/account/themes")`; query `downloadErrorSearchParamsSchema.parse(await searchParams)`; `listOwnedThemes(user.id)`.
-Metadata title `"My themes · Theme Store"`, `robots: { index: false }`. `Heading level 1` "My themes".
+Metadata title `"My themes · Bochke"`, `robots: { index: false }`. `Heading level 1` "My themes".
 - When `downloadError` is set: `Alert tone="danger"` with `DOWNLOAD_ERROR_MESSAGES[downloadError]` above the list.
 - No owned theme: `Text` "You do not own any themes yet." and `ButtonLink` "Browse themes" → `/themes`.
 - Otherwise one `OwnedThemeCard` per theme (in the order of the service), in a `Grid`/`Stack`. `OwnedThemeCard` (a `Card`): the cover (`ImageFrame` for `theme.coverImage`, else `ThemeImagePlaceholder` from the themes feature, like `ThemeCard`);

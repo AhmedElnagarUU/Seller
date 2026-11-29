@@ -9,7 +9,7 @@ import { CategoryTable } from "@/features/categories/components/admin/CategoryTa
 import { listCategoriesForAdmin } from "@/features/categories/category.service";
 
 export const metadata: Metadata = {
-  title: "Categories · Theme Store",
+  title: "Categories · Bochke",
   robots: { index: false },
 };
 

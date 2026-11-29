@@ -27,7 +27,9 @@ export function BlogPostTable({ posts }: BlogPostTableProps) {
               <TextLink href={`/admin/blog/${post.id}`}>{post.title}</TextLink>
             </TableCell>
             <TableCell>
-              <Badge tone={post.status === "published" ? "success" : "neutral"}>{BLOG_STATUS_LABELS[post.status]}</Badge>
+              <Badge tone={post.status === "published" ? "success" : "neutral"}>
+                {BLOG_STATUS_LABELS[post.status]}
+              </Badge>
             </TableCell>
             <TableCell>{post.publishedAt ? formatDate(post.publishedAt) : "—"}</TableCell>
             <TableCell>{formatDate(post.updatedAt)}</TableCell>

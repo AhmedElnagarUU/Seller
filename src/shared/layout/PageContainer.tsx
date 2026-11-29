@@ -14,5 +14,5 @@ const WIDTH_CLASSES: Record<PageContainerWidth, string> = {
 };
 
 export function PageContainer({ width = "normal", children }: PageContainerProps) {
-  return <div className={clsx("mx-auto w-full px-4 py-6 sm:px-6 sm:py-10", WIDTH_CLASSES[width])}>{children}</div>;
+  return <div className={clsx("mx-auto w-full px-4 py-8 sm:px-6", WIDTH_CLASSES[width])}>{children}</div>;
 }

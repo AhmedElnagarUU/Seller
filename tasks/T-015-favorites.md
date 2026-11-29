@@ -185,7 +185,7 @@ All forms use `useActionState` (initial `null`) and the UI kit; feature componen
 
 ## Pages
 
-- `/account/favorites`: `requireUser("/account/favorites")`, `listFavorites(user.id)`. `metadata` title `Favorites · Theme Store`, `robots: { index: false }`.
+- `/account/favorites`: `requireUser("/account/favorites")`, `listFavorites(user.id)`. `metadata` title `Favorites · Bochke`, `robots: { index: false }`.
   Heading level 1 "Favorites", then `FavoriteThemesSection`, then `FollowedCategoriesSection`, inside a `Stack gap="lg"`. Do not add `PageContainer`/`AccountShell` if `account/layout.tsx` already provides the frame (look at how another account page from T-009 is written and copy it).
 - `/themes/[slug]` (change): `const user = await getCurrentUser()`; `isFavorite = user ? await isThemeFavorite(user.id, theme.id) : false`.
   Pass `isLoggedIn={user !== null}` and `isFavorite` to `ThemeDetail`. `ThemeDetail` (as it looks now, after T-008…T-012) gets two new props

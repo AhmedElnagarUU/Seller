@@ -1,6 +1,7 @@
 import clsx from "clsx";
 
-type TextSize = "sm" | "md" | "lg";
+// "label" is a small uppercase mono caption; "stat" is a big number for dashboard tiles.
+type TextSize = "sm" | "md" | "lg" | "label" | "stat";
 type TextTone = "default" | "muted" | "danger" | "success";
 type TextWeight = "normal" | "bold";
 
@@ -18,6 +19,8 @@ const SIZE_CLASSES: Record<TextSize, string> = {
   sm: "text-sm",
   md: "text-base",
   lg: "text-lg",
+  label: "font-mono text-[11px] tracking-[0.12em] uppercase",
+  stat: "font-heading text-3xl tracking-tight",
 };
 
 const TONE_CLASSES: Record<TextTone, string> = {

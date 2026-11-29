@@ -8,7 +8,7 @@ type ThemeGridProps = {
 
 export function ThemeGrid({ themes }: ThemeGridProps) {
   return (
-    <Grid columns={3}>
+    <Grid columns="cards" gap="lg">
       {themes.map((theme) => (
         <ThemeCard key={theme.id} theme={theme} />
       ))}

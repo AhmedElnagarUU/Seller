@@ -1,5 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { formatPrice, usdCentsToEgpPounds } from "@/shared/lib/money";
+import { discountPercent, formatPrice, usdCentsToEgpPounds } from "@/shared/lib/money";
+
+describe("discountPercent", () => {
+  it("returns null when there is no compare-at price or it is not higher than the price", () => {
+    expect(discountPercent(4900, null)).toBeNull();
+    expect(discountPercent(4900, 4900)).toBeNull();
+    expect(discountPercent(4900, 3000)).toBeNull();
+  });
+
+  it("rounds down (4900 vs 7900 → 37)", () => {
+    expect(discountPercent(4900, 7900)).toBe(37);
+    expect(discountPercent(1000, 2000)).toBe(50);
+  });
+});
 
 describe("formatPrice", () => {
   it("formats USD cents", () => {

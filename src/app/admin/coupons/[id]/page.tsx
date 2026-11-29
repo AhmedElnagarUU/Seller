@@ -12,7 +12,7 @@ import { getCouponForAdmin } from "@/features/coupons/coupon.service";
 import { listThemesForCouponChoice } from "@/features/themes/theme.service";
 
 export const metadata: Metadata = {
-  title: "Edit coupon · Theme Store",
+  title: "Edit coupon · Bochke",
   robots: { index: false },
 };
 

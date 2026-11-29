@@ -11,7 +11,7 @@ import { DeleteBlogPost } from "@/features/blog/components/admin/DeleteBlogPost"
 import { getPostById } from "@/features/blog/blog-post.service";
 
 export const metadata: Metadata = {
-  title: "Edit post · Theme Store",
+  title: "Edit post · Bochke",
   robots: { index: false },
 };
 

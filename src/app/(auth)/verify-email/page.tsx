@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { PageContainer } from "@/shared/layout/PageContainer";
+import { AuthShell } from "@/shared/layout/AuthShell";
 import { Stack } from "@/shared/layout/Stack";
 import { Card } from "@/shared/ui/Card";
 import { Heading } from "@/shared/ui/Heading";
@@ -12,7 +12,15 @@ export default async function VerifyEmailPage() {
   if (user.emailVerified) redirect("/account");
 
   return (
-    <PageContainer width="narrow">
+    <AuthShell
+      eyebrow="Almost there"
+      headline={
+        <>
+          Confirm your <em>email.</em>
+        </>
+      }
+      points={["A verified email is needed to buy themes", "It is also where your update emails go"]}
+    >
       <Card padding="lg">
         <Stack gap="lg">
           <Heading level={1}>Confirm your email</Heading>
@@ -23,6 +31,6 @@ export default async function VerifyEmailPage() {
           <ResendVerificationForm />
         </Stack>
       </Card>
-    </PageContainer>
+    </AuthShell>
   );
 }

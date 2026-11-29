@@ -54,13 +54,13 @@ eslint.config.mjs       next core-web-vitals + typescript; rule "@typescript-esl
 docker-compose.yml      mongo (single-node replica set "rs0", port 27017, healthcheck that runs rs.initiate if needed) + minio + minio-init exactly as in docs/07-delivery-updates.md section 10
 vitest.config.ts        see "Tests" below
 playwright.config.ts    testDir "e2e", baseURL http://localhost:3000, webServer "pnpm build && pnpm start", reuseExistingServer locally
-e2e/home.spec.ts        opens "/", expects heading "Theme Store"
+e2e/home.spec.ts        opens "/", expects heading "Bochke"
 scripts/check-styles.mjs  see "Style checker" below
 .github/workflows/ci.yml  see "CI" below
 
-src/app/layout.tsx      <html lang="en">, imports ./globals.css, metadata title "Theme Store"
+src/app/layout.tsx      <html lang="en">, imports ./globals.css, metadata title "Bochke"
 src/app/globals.css     @import "tailwindcss"; @import "../styles/tokens.css";
-src/app/page.tsx        temporary home: <main className="p-4"><h1>Theme Store</h1></main>
+src/app/page.tsx        temporary home: <main className="p-4"><h1>Bochke</h1></main>
 src/styles/tokens.css   the token pattern of docs/02-architecture.md 9.2, with the token list below
 
 src/shared/config/env.ts      zod schema of the env variables below; parse process.env once; export const env; throw a clear Error listing invalid names
@@ -154,7 +154,7 @@ Coverage thresholds are not enforced while there are no files in the include lis
 - [ ] toObjectId › returns an ObjectId for a valid id → `.toString()` equals the input
 - [ ] withTransaction › rolls back every write when the function throws → define a tiny test-only model inside the test file, insert 1 doc in the transaction then throw; after: 0 docs in the collection
 - [ ] withTransaction › commits when the function succeeds → 1 doc
-- [ ] e2e home › shows the heading "Theme Store"
+- [ ] e2e home › shows the heading "Bochke"
 
 Break check: break `formatPrice` EGP rounding, `toObjectId` validity check, and the rollback (run fn without the session); confirm each related test fails; restore.
 

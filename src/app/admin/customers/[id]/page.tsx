@@ -18,7 +18,7 @@ import { EnableCustomerForm } from "@/features/users/components/admin/EnableCust
 import { getCustomerForAdmin } from "@/features/users/customer-admin.service";
 
 export const metadata: Metadata = {
-  title: "Customer · Theme Store",
+  title: "Customer · Bochke",
   robots: { index: false },
 };
 

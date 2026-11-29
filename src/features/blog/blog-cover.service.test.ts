@@ -54,7 +54,13 @@ describe("setCoverImage", () => {
     putImage("blog/another-post/file.png");
 
     await expect(
-      setCoverImage({ postId: post._id.toString(), key: "blog/another-post/file.png", alt: "", width: 800, height: 600 }),
+      setCoverImage({
+        postId: post._id.toString(),
+        key: "blog/another-post/file.png",
+        alt: "",
+        width: 800,
+        height: 600,
+      }),
     ).rejects.toMatchObject({ code: "INVALID", message: UPLOAD_NOT_FOUND_MESSAGE });
 
     expect((await BlogPostModel.findById(post._id).lean())?.coverImage).toBeNull();

@@ -9,7 +9,7 @@ import { BlogPostTable } from "@/features/blog/components/admin/BlogPostTable";
 import { listPostsForAdmin } from "@/features/blog/blog-post.service";
 
 export const metadata: Metadata = {
-  title: "Blog · Theme Store",
+  title: "Blog · Bochke",
   robots: { index: false },
 };
 

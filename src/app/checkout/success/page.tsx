@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { PageContainer } from "@/shared/layout/PageContainer";
+import { CenteredShell } from "@/shared/layout/CenteredShell";
 import { Stack } from "@/shared/layout/Stack";
+import { Card } from "@/shared/ui/Card";
 import { Heading } from "@/shared/ui/Heading";
 import { TextLink } from "@/shared/ui/TextLink";
 import { requireUser } from "@/features/auth/session";
@@ -12,7 +13,7 @@ import { SuccessWaiting } from "@/features/payments/components/SuccessWaiting";
 import { listVersionsForTheme } from "@/features/versions/version.service";
 
 export const metadata: Metadata = {
-  title: "Payment · Theme Store",
+  title: "Payment · Bochke",
   robots: { index: false },
 };
 
@@ -27,22 +28,26 @@ export default async function CheckoutSuccessPage({ searchParams }: CheckoutSucc
   const order = await getOrderForCheckout(user.id, checkoutId);
   if (!order) {
     return (
-      <PageContainer width="narrow">
-        <SuccessWaiting />
-      </PageContainer>
+      <CenteredShell eyebrow="Payment">
+        <Card padding="lg">
+          <SuccessWaiting />
+        </Card>
+      </CenteredShell>
     );
   }
   const [newestVersion] = await listVersionsForTheme(order.themeId);
 
   return (
-    <PageContainer width="narrow">
-      <Stack align="start">
-        <Heading level={1}>{`Thank you! ${order.themeName} is yours.`}</Heading>
-        {newestVersion ? (
-          <DownloadButton versionId={newestVersion.id} label={`Download ${newestVersion.version}`} />
-        ) : null}
-        <TextLink href="/account/themes">My themes</TextLink>
-      </Stack>
-    </PageContainer>
+    <CenteredShell eyebrow="Payment received">
+      <Card padding="lg">
+        <Stack align="start">
+          <Heading level={1}>{`Thank you! ${order.themeName} is yours.`}</Heading>
+          {newestVersion ? (
+            <DownloadButton versionId={newestVersion.id} label={`Download ${newestVersion.version}`} />
+          ) : null}
+          <TextLink href="/account/themes">My themes</TextLink>
+        </Stack>
+      </Card>
+    </CenteredShell>
   );
 }

@@ -6,7 +6,7 @@ import { IMAGE_MAX_PX, IMAGE_MIN_PX } from "@/features/themes/theme.constants";
 import { addThemeImageAction, createImageUploadUrlAction } from "@/features/themes/theme-image.actions";
 
 const BAD_IMAGE_MESSAGE = "Please upload a JPG, PNG or WebP image up to 3 MB.";
-const PIXELS_MESSAGE = "Images must be 400 to 6000 pixels wide and high.";
+const PIXELS_MESSAGE = "Images must be 300 to 6000 pixels wide and high.";
 const UPLOAD_FAILED_MESSAGE = "The upload failed. Please check your connection and try again.";
 
 type ImageSize = { width: number; height: number };

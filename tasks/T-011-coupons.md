@@ -219,7 +219,7 @@ Pattern of `category.actions.ts` / `theme.actions.ts`: `requireAdmin()` → zod 
 
 ## Pages and components
 
-All pages: `export const metadata = { title: "<Page title> · Theme Store", robots: { index: false } }`, `await requireAdmin()` first (same as the other admin pages).
+All pages: `export const metadata = { title: "<Page title> · Bochke", robots: { index: false } }`, `await requireAdmin()` first (same as the other admin pages).
 
 | URL | Content |
 |---|---|

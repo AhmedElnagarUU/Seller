@@ -10,7 +10,7 @@ import { adminOrderSearchParamsSchema } from "@/features/orders/order-admin.sche
 import { listOrdersForAdmin } from "@/features/orders/order-admin.service";
 
 export const metadata: Metadata = {
-  title: "Orders · Theme Store",
+  title: "Orders · Bochke",
   robots: { index: false },
 };
 

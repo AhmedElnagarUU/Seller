@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { env } from "@/shared/config/env";
-import { PageContainer } from "@/shared/layout/PageContainer";
+import { CenteredShell } from "@/shared/layout/CenteredShell";
+import { Card } from "@/shared/ui/Card";
 import { requireVerifiedUser } from "@/features/auth/session";
 import { fakeCheckoutSearchParamsSchema } from "@/features/payments/checkout.schemas";
 import { getFakeCheckoutData } from "@/features/payments/checkout.service";
 import { FakeCheckoutForm } from "@/features/payments/components/FakeCheckoutForm";
 
 export const metadata: Metadata = {
-  title: "Checkout · Theme Store",
+  title: "Checkout · Bochke",
   robots: { index: false },
 };
 
@@ -26,8 +27,10 @@ export default async function FakeCheckoutPage({ params, searchParams }: FakeChe
   if (!data) notFound();
 
   return (
-    <PageContainer width="narrow">
-      <FakeCheckoutForm checkoutId={checkoutId} themeId={themeId} couponId={couponId} data={data} />
-    </PageContainer>
+    <CenteredShell eyebrow="Test checkout">
+      <Card padding="lg">
+        <FakeCheckoutForm checkoutId={checkoutId} themeId={themeId} couponId={couponId} data={data} />
+      </Card>
+    </CenteredShell>
   );
 }

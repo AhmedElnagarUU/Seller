@@ -26,6 +26,7 @@ const TAGLINE_MESSAGE = "Use 10 to 160 characters.";
 const FEATURES_MESSAGE = "Each feature needs 2 to 120 characters (max 30 features).";
 const CATEGORY_MESSAGE = "Choose a category.";
 const PRICE_MESSAGE = "Enter a price between $1.00 and $1,000.00.";
+const COMPARE_AT_PRICE_MESSAGE = "The compare-at price must be higher than the price.";
 const DEMO_URL_MESSAGE = "Enter a full https:// address.";
 const VERSION_MESSAGE = "Use a version like 6.4.";
 
@@ -53,6 +54,19 @@ function areValidFeatures(features: string[]): boolean {
   return features.every((feature) => feature.length >= THEME_FEATURE_MIN && feature.length <= THEME_FEATURE_MAX);
 }
 
+// An empty compare-at price is allowed. A filled one needs the price range and must be higher than the price.
+function checkCompareAtPrice(data: { price: number; compareAtPrice: string }, context: z.RefinementCtx): void {
+  if (data.compareAtPrice === "") return;
+  const compareAtPrice = Number(data.compareAtPrice);
+  if (!isPriceInDollars(compareAtPrice)) {
+    context.addIssue({ code: "custom", path: ["compareAtPrice"], message: PRICE_MESSAGE });
+    return;
+  }
+  if (compareAtPrice <= data.price) {
+    context.addIssue({ code: "custom", path: ["compareAtPrice"], message: COMPARE_AT_PRICE_MESSAGE });
+  }
+}
+
 const versionField = z.string().trim().regex(WP_VERSION_PATTERN, VERSION_MESSAGE);
 
 // The form sends the price in dollars as text. The result has `priceCents` instead of `price`.
@@ -68,6 +82,11 @@ export const themeInputSchema = z
     features: z.array(z.string().trim()).refine(areValidFeatures, FEATURES_MESSAGE),
     categoryId: z.string().trim().regex(OBJECT_ID_PATTERN, CATEGORY_MESSAGE),
     price: z.coerce.number({ error: PRICE_MESSAGE }).refine(isPriceInDollars, PRICE_MESSAGE),
+    compareAtPrice: z
+      .string()
+      .trim()
+      .optional()
+      .transform((value) => value ?? ""),
     demoUrl: z
       .string()
       .trim()
@@ -78,7 +97,12 @@ export const themeInputSchema = z
     testedUpTo: versionField,
     featured: z.boolean(),
   })
-  .transform(({ price, ...fields }) => ({ ...fields, priceCents: Math.round(price * CENTS_PER_DOLLAR) }));
+  .superRefine(checkCompareAtPrice)
+  .transform(({ price, compareAtPrice, ...fields }) => ({
+    ...fields,
+    priceCents: Math.round(price * CENTS_PER_DOLLAR),
+    compareAtPriceCents: compareAtPrice === "" ? null : Math.round(Number(compareAtPrice) * CENTS_PER_DOLLAR),
+  }));
 
 export type ThemeInput = z.output<typeof themeInputSchema>;
 

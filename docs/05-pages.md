@@ -11,8 +11,8 @@ Payment pages are in `06-payments.md`, upload screens in `07-delivery-updates.md
 1. **Pages are thin** (02 §5.6): one guard call, one or two service calls, then components. No business rules in pages.
 2. **Guards:** `requireUser("<this path>")`, `requireVerifiedUser("<this path>")` or `requireAdmin()` (02 §8).
    The path passed is the page's own URL **without** query string.
-3. **Titles:** every page exports `metadata` (or `generateMetadata`) with `title: "<Page title> · Theme Store"`.
-   The home page title is `"Theme Store — Premium WordPress themes"`. Admin and account pages add `robots: { index: false }`.
+3. **Titles:** every page exports `metadata` (or `generateMetadata`) with `title: "<Page title> · Bochke"`.
+   The home page title is `"Bochke — Premium WordPress themes"`. Admin and account pages add `robots: { index: false }`.
 4. **Query params** are parsed with a zod schema in the page (`searchParams` is a Promise in Next 16: `await` it).
    Invalid values fall back to the default, never an error page.
 5. **Pagination:** 20 per page (02 §7). Shared component `shared/ui/Pagination.tsx` (added in T-004): props
@@ -50,7 +50,7 @@ type ThemeDetailDTO = ThemeCardDTO & {
 };
 ```
 
-`ThemeCard` component: cover image (4:3, `object-cover` inside the UI kit image frame), name, tagline (2 lines max),
+`ThemeCard` component: cover image (43:24, from a 1376 x 768 upload, `object-cover` inside the UI kit image frame), name, tagline (2 lines max),
 category name, price. The whole card is a link to `/themes/<slug>`.
 
 ---
@@ -64,9 +64,10 @@ category name, price. The whole card is a link to `/themes/<slug>`.
 | `/categories/[slug]` | `getCategoryPage(slug, page)` → category `{ name, slug, description }` + themes page; unknown slug → `notFound()` | Heading = category name, description (muted), `FollowCategoryButton` (task that builds favorites), Grid + Pagination. | "No themes in this category yet." |
 | `/themes/[slug]` | `getPublishedThemeBySlug(slug)` → `ThemeDetailDTO` or `notFound()`; `listVersionsForTheme(themeId)`; for a logged-in user: `hasActiveOwnership`, `isFavorite` | Left: gallery (cover large + thumbnails, clicking a thumbnail shows it; client component `ThemeGallery`). Right: name (h1), tagline, price, category link, "Version <x> · Updated <date>", requirements list ("WordPress <min>+", "PHP <min>+", "Tested up to WordPress <x>"). Buttons: owner → ButtonLink "Download" → `/account/themes`; otherwise ButtonLink "Buy now" → `/checkout/<slug>`; ButtonAnchor secondary "Live demo" → `demoUrl`, opened in a new tab (`target="_blank" rel="noopener noreferrer"`, D-153; only when `demoUrl`); `FavoriteButton`. Below: sections "Description" (react-markdown, no raw HTML), "Features" (list, hidden when empty), "Changelog" (each version: "<version> — <date>" + changes as `Badge` type + text). | — |
 | `/about`, `/terms`, `/privacy`, `/refund-policy`, `/license` | Markdown file `src/content/<page>.md` read with `fs` at build time | Heading + react-markdown. The owner writes the texts; the task creates each file with a short placeholder paragraph and the heading. | — |
-| `/contact` | `env.SUPPORT_EMAIL` | Heading "Contact", Text "Questions before or after buying? Email us at <SUPPORT_EMAIL> and we usually reply within 1–2 business days.", `mailto:` link. Logged-in customers also see TextLink "Send feedback" → `/account/feedback`. | — |
-| `/blog?page=` | `listPublishedPosts({ page })` → `{ items: BlogPostCardDTO[], page, totalPages, total }` | Heading "Blog". Grid of cards: cover (or the placeholder pattern), title (link), date (`formatDate`), excerpt. `Pagination` when `totalPages > 1` (10 per page). Metadata title `Blog · Theme Store`. | "No posts yet." |
-| `/blog/[slug]` | `getPublishedPostBySlug(slug)` or `notFound()` | Cover image, Heading = title, date, `MarkdownText` body, TextLink "← All posts" → `/blog`. Metadata: title `<title> · Theme Store`, description = excerpt. | — |
+| `/contact` | `env.SUPPORT_EMAIL`, `getCurrentUser()` | Eyebrow "Custom work", Heading 1 "Let's build your theme", muted Text "Need a WordPress theme made just for your brand, or changes to one of ours? Tell us about your project and we'll reply within 1–2 business days." Two columns on `lg` (stacked on mobile). Left: `ProjectRequestForm` in a Card (D-164): "Your name", "Email", "Company (optional)", "What do you need?", "Budget", "Timeline", "Current website (optional)", "Tell us about your project" (hint "Goals, pages you need, examples you like — at least 20 characters."), hidden honeypot `website2`, button "Send request". On success the form is replaced by an Alert: "Thanks! Your request was sent. We'll reply to <email> within 1–2 business days." Right: three cells (Custom themes, Theme changes, Landing pages), "How it works" steps (Send your request, Get a quote by email, We design and build, You launch), "Prefer email?" with a `mailto:` link to `SUPPORT_EMAIL`. Logged-in customers also see TextLink "Send feedback" → `/account/feedback`. | `sendProjectRequestAction` |
+| `/blog?page=` | `listPublishedPosts({ page })` → `{ items: BlogPostCardDTO[], page, totalPages, total }` | Heading "Blog". Grid of cards: cover (or the placeholder pattern), title (link), date (`formatDate`), excerpt. `Pagination` when `totalPages > 1` (10 per page). Metadata title `Blog · Bochke`. | "No posts yet." |
+| `/blog/[slug]` | `getPublishedPostBySlug(slug)` or `notFound()` | Cover image, Heading = title, date, `MarkdownText` body, TextLink "← All posts" → `/blog`. Metadata: title `<title> · Bochke`, description = excerpt, canonical, Open Graph (article, cover image with size and alt), Twitter `summary_large_image`. JSON-LD `BlogPosting` (D-167). | — |
+| `/llms.txt` | `listPublishedPosts` and `listPublishedThemes` (all pages) | Plain text in Markdown (llmstxt.org, D-168): `# Bochke`, one summary line, "Key pages" (Themes, Blog, Contact, the 5 info pages), "Blog posts" (`- [title](url): excerpt`), "Themes" (`- [name](url): tagline`). Only published items. `revalidate = 3600`. | — |
 
 **Search rules (D-115):** `q` is trimmed; empty = no search. Escape regex characters, then case-insensitive
 "contains" on `name` **or** `tagline`. `category` is a slug; unknown slug = no category filter.
@@ -74,7 +75,8 @@ Sort `newest` = `publishedAt` desc, `best` = `stats.salesCount` desc then `publi
 
 **SEO files:** `app/sitemap.ts` (home, `/themes`, every category, every published theme, `/blog` and every published post, the 6 info pages; `APP_URL`
 as base) and `app/robots.ts` (allow all, disallow `/account`, `/admin`, `/checkout`, `/api`; sitemap URL).
-Theme page `generateMetadata`: title = theme name, description = tagline, `openGraph.images` = cover URL.
+Theme page `generateMetadata`: title = theme name, description = tagline, canonical, Open Graph (website, cover image with size and alt), Twitter `summary_large_image`. The theme page also has JSON-LD `Product` with an `Offer` (price as "49.00", USD, InStock) (D-167). Shared JSON-LD builders: `shared/seo/json-ld.ts`.
+`/llms.txt` is listed in section 3 above (D-168).
 
 ---
 
@@ -132,6 +134,8 @@ Admin tables use `shared/ui/Table.tsx` (added by the first admin task: `Table`, 
 | `/admin/notifications/new` | themes, customers search | Form: Title (2–120), Message (2–1 000), Link (optional internal path), Audience (All customers / Owners of a theme → theme select / One customer → email field, must match an existing customer, else "No customer with this email."), CheckboxField "Also send by email". SubmitButton "Send announcement" → redirect to list with "Announcement queued." |
 | `/admin/feedback?tab=` | list | Tabs New / Read / Resolved. Table: date, customer, subject, TextLink "Open". |
 | `/admin/feedback/[id]` | feedback (opening a `new` one sets `read`) | Customer, date, subject, message. Reply form (2–5 000, "Send reply") — replying sets `reply`, notifies + emails (09 #11). Button "Mark as resolved" / "Reopen" (→ `read`). |
+| `/admin/requests` | `listProjectRequests` (D-164) | Heading "Project requests". Table: Name (link to detail), Type, Budget, Timeline, Status (`Badge`), Received (date). Newest first, 20 per page, `Pagination`. Empty: "No requests yet." The menu link "Requests" shows the number of `new` requests. |
+| `/admin/requests/[id]` | `getProjectRequest(id)` or `notFound()` | All fields; the message as plain text with line breaks kept; ButtonAnchor "Reply by email" → `mailto:<email>?subject=Your Bochke project request`; status select (New / Replied / Closed) + "Save". |
 | `/admin/activity?action=&customer=&page=` | `listActivity` | Filters: action select (all 16 actions with readable labels), customer email. Table: date-time, actor ("System", "Admin", customer name), summary, link to the target when it has an admin page. |
 | `/admin/settings` | settings | **Wallet payments** form: CheckboxField "Accept Egyptian wallet payments", TextField "USD → EGP rate" (e.g. 50.5), wallet accounts editor (1–5 rows: Label, Account, Instructions; add/remove row). Enabling with 0 accounts → "Add at least one wallet account first." |
 

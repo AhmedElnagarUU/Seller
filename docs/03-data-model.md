@@ -89,6 +89,7 @@ settings        one document: wallet settings
 | `downloadLogs`                       | `DownloadLogModel`               | `features/downloads/download-log.model.ts`         | us                                 |
 | `settings`                           | `SettingsModel`                  | `features/settings/settings.model.ts`              | us                                 |
 | `blogPosts`                          | `BlogPostModel`                  | `features/blog/blog-post.model.ts`                 | us (section 21)                    |
+| `projectRequests`                    | `ProjectRequestModel`            | `features/projects/project-request.model.ts`       | us (section 22)                    |
 
 ---
 
@@ -172,6 +173,7 @@ One WordPress theme for sale.
 | `features`                  | string[]                | yes      | 0–30 items, each 2–120 chars. Default `[]`.                                        |
 | `categoryId`                | ObjectId → `categories` | yes      | Must exist.                                                                        |
 | `priceCents`                | number                  | yes      | USD. Integer, 100–100 000 ($1.00–$1 000.00).                                       |
+| `compareAtPriceCents`       | number \| null          | no       | USD "was" price, integer cents. Must be > `priceCents` when set (D-163). Display only. |
 | `images`                    | `ThemeImage[]`          | yes      | 0–12 items. Order = display order. **The first image is the cover.** Default `[]`. |
 | `demoUrl`                   | string                  | nullable | `httpsUrl` format.                                                                 |
 | `requirements.wordpressMin` | string                  | yes      | `wpVersion` format.                                                                |
@@ -743,3 +745,27 @@ One blog post written by the admin. Timestamps on.
 
 - `{ slug: 1 }` unique
 - `{ status: 1, publishedAt: -1 }`
+
+---
+
+## 22. `projectRequests` — `ProjectRequestModel` (D-164, D-165, T-025)
+
+One custom theme request sent from `/contact` by a visitor (no login). Timestamps on.
+
+| Field         | Type   | Required | Rules |
+| ------------- | ------ | -------- | ----- |
+| `name`        | string | yes      | 2–80 chars, trimmed. |
+| `email`       | string | yes      | Valid email, trimmed, lowercased. |
+| `company`     | string | no       | 0–80 chars, trimmed. Default `""`. |
+| `projectType` | enum   | yes      | `"new-theme" \| "customize-theme" \| "landing-page" \| "other"`. |
+| `budget`      | enum   | yes      | `"under-500" \| "500-1500" \| "1500-5000" \| "over-5000" \| "not-sure"`. |
+| `timeline`    | enum   | yes      | `"asap" \| "1-month" \| "1-3-months" \| "flexible"`. |
+| `websiteUrl`  | string | no       | `https://` URL, max 300 chars. Default `""`. |
+| `message`     | string | yes      | 20–3 000 chars, trimmed (inner line breaks stay). |
+| `status`      | enum   | yes      | `"new" \| "replied" \| "closed"`. Default `"new"`. |
+| `ip`          | string | yes      | Client IP, or `"unknown"`. Only used for the limit of D-165; never shown (see Q-027). |
+
+**Indexes**
+
+- `{ status: 1, createdAt: -1 }`
+- `{ ip: 1, createdAt: -1 }` (the limit of D-165)

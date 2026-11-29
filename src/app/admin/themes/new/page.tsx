@@ -6,7 +6,7 @@ import { listCategoriesForAdmin } from "@/features/categories/category.service";
 import { ThemeForm } from "@/features/themes/components/admin/ThemeForm";
 
 export const metadata: Metadata = {
-  title: "New theme · Theme Store",
+  title: "New theme · Bochke",
   robots: { index: false },
 };
 

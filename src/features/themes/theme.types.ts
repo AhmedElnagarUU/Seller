@@ -37,16 +37,17 @@ export type ThemeCardDTO = {
   name: string;
   tagline: string;
   priceCents: number;
+  compareAtPriceCents: number | null;
   coverImage: ThemeImageDTO | null;
   categoryName: string;
   latestVersion: string | null;
+  demoUrl: string | null;
 };
 
 export type ThemeDetailDTO = ThemeCardDTO & {
   description: string;
   features: string[];
   images: ThemeImageDTO[];
-  demoUrl: string | null;
   requirements: { wordpressMin: string; phpMin: string; testedUpTo: string };
   category: { name: string; slug: string };
   latestVersionReleasedAt: Date | null;
@@ -63,6 +64,7 @@ export type ThemeAdminDTO = {
   features: string[];
   categoryId: string;
   priceCents: number;
+  compareAtPriceCents: number | null;
   demoUrl: string | null;
   wordpressMin: string;
   phpMin: string;
@@ -78,6 +80,7 @@ export type ThemeAdminListItemDTO = {
   name: string;
   status: ThemeStatus;
   priceCents: number;
+  compareAtPriceCents: number | null;
   latestVersion: string | null;
   salesCount: number;
   downloadCount: number;

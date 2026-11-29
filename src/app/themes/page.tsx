@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
-import { PageContainer } from "@/shared/layout/PageContainer";
+import { ArrowRight } from "lucide-react";
+import { Inline } from "@/shared/layout/Inline";
+import { Section } from "@/shared/layout/Section";
 import { Stack } from "@/shared/layout/Stack";
-import { Heading } from "@/shared/ui/Heading";
+import { ButtonLink } from "@/shared/ui/ButtonLink";
+import { Chip } from "@/shared/ui/Chip";
+import { CtaBand } from "@/shared/ui/CtaBand";
+import { FeatureCard } from "@/shared/ui/FeatureCard";
+import { PageHero } from "@/shared/ui/PageHero";
 import { Pagination } from "@/shared/ui/Pagination";
 import { Text } from "@/shared/ui/Text";
 import { TextLink } from "@/shared/ui/TextLink";
@@ -13,7 +19,8 @@ import { themeSearchParamsSchema } from "@/features/themes/theme.schemas";
 import { listPublishedThemes } from "@/features/themes/theme.service";
 
 export const metadata: Metadata = {
-  title: "Themes · Theme Store",
+  title: "Themes · Bochke",
+  description: "Premium WordPress themes. Pay once, download the .zip and get every future version for free.",
 };
 
 type ThemesPageProps = {
@@ -38,21 +45,51 @@ export default async function ThemesPage({ searchParams }: ThemesPageProps) {
   }
 
   return (
-    <PageContainer width="wide">
-      <Stack gap="lg">
-        <Heading level={1}>Themes</Heading>
-        <ThemeFilters q={filters.q} categorySlug={filters.category} sort={filters.sort} categories={categories} />
-        <Text tone="muted">{result.total} themes</Text>
-        {result.items.length > 0 ? (
-          <ThemeGrid themes={result.items} />
-        ) : (
-          <Stack align="start">
-            <Text>No themes match your search.</Text>
-            <TextLink href="/themes">Clear filters</TextLink>
-          </Stack>
-        )}
-        <Pagination page={result.page} totalPages={result.totalPages} buildHref={buildHref} />
-      </Stack>
-    </PageContainer>
+    <>
+      <PageHero eyebrow="The collection" title="Themes">
+        <p>
+          Every theme is a one-time purchase with lifetime updates. Open the live demo, check the requirements, then
+          download the .zip and upload it in WordPress.
+        </p>
+        {categories.length > 0 ? (
+          <Inline gap="sm" wrap>
+            {categories.map((category) => (
+              <Chip key={category.slug} href={`/categories/${category.slug}`}>
+                {category.name} ({category.themeCount})
+              </Chip>
+            ))}
+          </Inline>
+        ) : null}
+      </PageHero>
+      <Section noBorder>
+        <Stack gap="xl">
+          <ThemeFilters q={filters.q} categorySlug={filters.category} sort={filters.sort} categories={categories} />
+          <Text tone="muted">{result.total} themes</Text>
+          {result.items.length > 0 ? (
+            <ThemeGrid themes={result.items} />
+          ) : (
+            <FeatureCard title="No themes match your search.">
+              Try a different word or another category, or look at the full collection.
+              <TextLink href="/themes">Clear filters</TextLink>
+            </FeatureCard>
+          )}
+          <Pagination page={result.page} totalPages={result.totalPages} buildHref={buildHref} />
+        </Stack>
+      </Section>
+      <Section tone="raised">
+        <CtaBand
+          title={
+            <>
+              Need something <em>made for you?</em>
+            </>
+          }
+          text="Bochke also builds custom WordPress themes and changes to existing ones. Tell us about your project and we will reply by email."
+        >
+          <ButtonLink href="/contact" size="lg" trailingIcon={ArrowRight}>
+            Request a custom theme
+          </ButtonLink>
+        </CtaBand>
+      </Section>
+    </>
   );
 }

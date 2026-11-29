@@ -9,7 +9,7 @@ import { DeleteCategoryButton } from "@/features/categories/components/admin/Del
 import { getCategoryById } from "@/features/categories/category.service";
 
 export const metadata: Metadata = {
-  title: "Edit category · Theme Store",
+  title: "Edit category · Bochke",
   robots: { index: false },
 };
 

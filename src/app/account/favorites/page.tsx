@@ -7,7 +7,7 @@ import { FollowedCategoriesSection } from "@/features/favorites/components/Follo
 import { listFavorites } from "@/features/favorites/favorite.service";
 
 export const metadata: Metadata = {
-  title: "Favorites · Theme Store",
+  title: "Favorites · Bochke",
   robots: { index: false },
 };
 

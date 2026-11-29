@@ -53,9 +53,9 @@ Register the model wherever all models are listed (see `ALL_MODELS` / `ensure-da
 Public (store header/footer as usual):
 - `/blog?page=` → `listPublishedPosts({ page })` → `{ items: BlogPostCardDTO[], page, totalPages, total }`.
   Heading "Blog". Grid of cards: cover (or the existing image placeholder pattern), title (link), date (`formatDate`), excerpt.
-  Empty state text: "No posts yet." `Pagination` when `totalPages > 1`. Metadata title `Blog · Theme Store`.
+  Empty state text: "No posts yet." `Pagination` when `totalPages > 1`. Metadata title `Blog · Bochke`.
 - `/blog/[slug]` → `getPublishedPostBySlug(slug)` or `notFound()`. Cover image, Heading = title, date, `MarkdownText` body,
-  `TextLink` "← All posts" → `/blog`. Metadata: title `<title> · Theme Store`, description = excerpt.
+  `TextLink` "← All posts" → `/blog`. Metadata: title `<title> · Bochke`, description = excerpt.
 
 Admin (inside `AdminShell`, `requireAdmin`, menu link **"Blog"** → `/admin/blog` added to `AdminNav` after "Categories"):
 - `/admin/blog` → Heading "Blog", `ButtonLink` "New post" → `/admin/blog/new`, `Table`: Title (link to edit), Status (`Badge`),

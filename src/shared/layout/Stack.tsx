@@ -1,6 +1,6 @@
 import clsx from "clsx";
 
-type StackGap = "xs" | "sm" | "md" | "lg" | "xl";
+type StackGap = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 type StackAlign = "start" | "center" | "stretch";
 
 type StackProps = {
@@ -15,6 +15,7 @@ const GAP_CLASSES: Record<StackGap, string> = {
   md: "gap-4",
   lg: "gap-6",
   xl: "gap-10",
+  "2xl": "gap-16",
 };
 
 const ALIGN_CLASSES: Record<StackAlign, string> = {

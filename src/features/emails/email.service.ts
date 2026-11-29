@@ -15,8 +15,10 @@ import { VerifyEmail } from "@/features/emails/templates/VerifyEmail";
 import { AdminWalletReviewEmail } from "@/features/emails/templates/AdminWalletReviewEmail";
 import { WalletApprovedEmail } from "@/features/emails/templates/WalletApprovedEmail";
 import { WalletRejectedEmail } from "@/features/emails/templates/WalletRejectedEmail";
+import { ProjectRequestEmail } from "@/features/emails/templates/ProjectRequestEmail";
 import { getFeedbackEmailData } from "@/features/feedback/feedback-email.service";
 import { FEEDBACK_MESSAGES } from "@/features/feedback/feedback.constants";
+import type { ProjectRequestDTO } from "@/features/projects/project-request.types";
 import { getWalletPaymentEmailData } from "@/features/wallet-payments/wallet-payment-email.service";
 import { WALLET_MESSAGES } from "@/features/wallet-payments/wallet-payment.constants";
 import type { WalletPaymentEmailData } from "@/features/wallet-payments/wallet-payment.types";
@@ -117,6 +119,19 @@ export async function sendFeedbackReplyEmail({ feedbackId }: { feedbackId: strin
     html,
     text,
     templateName: "FeedbackReplyEmail",
+  });
+}
+
+// Tells the owner (SUPPORT_EMAIL) about a custom theme request (D-164). Replies go to the visitor.
+export async function sendProjectRequestEmail({ request }: { request: ProjectRequestDTO }): Promise<void> {
+  const { html, text } = await renderEmail(ProjectRequestEmail({ request }));
+  await getEmailSender().send({
+    to: env.SUPPORT_EMAIL,
+    subject: `New project request from ${request.name}`,
+    html,
+    text,
+    templateName: "ProjectRequestEmail",
+    replyTo: request.email,
   });
 }
 

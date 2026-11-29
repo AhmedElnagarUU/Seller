@@ -16,7 +16,7 @@ const TITLE_MESSAGE = "Use 3 to 120 characters.";
 const SLUG_MESSAGE = "Use lowercase letters, numbers and dashes.";
 const EXCERPT_MESSAGE = "Use 10 to 300 characters.";
 const BODY_MESSAGE = "Use 1 to 50000 characters.";
-const PIXELS_MESSAGE = "Images must be 400 to 6000 pixels wide and high.";
+const PIXELS_MESSAGE = "Images must be 300 to 6000 pixels wide and high.";
 const ALT_MESSAGE = "Use up to 150 characters.";
 
 function isImagePixels(value: number): boolean {

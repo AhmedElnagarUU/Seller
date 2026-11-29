@@ -46,7 +46,7 @@ export function BlogCoverManager({ postId, coverImage }: BlogCoverManagerProps) 
   return (
     <Stack>
       <Heading level={2}>Cover image</Heading>
-      <Text tone="muted">One image, JPG, PNG or WebP, up to 3 MB, 400 to 6000 pixels.</Text>
+      <Text tone="muted">One image, JPG, PNG or WebP, up to 3 MB, 300 to 6000 pixels.</Text>
       <FormError message={upload.error ?? actionError} />
       {coverImage ? (
         <Stack>
@@ -67,7 +67,12 @@ export function BlogCoverManager({ postId, coverImage }: BlogCoverManagerProps) 
             </Inline>
           </form>
           <Inline gap="sm">
-            <Button size="sm" variant="danger" disabled={isBusy} onClick={() => run(() => removeCoverImageAction({ postId }))}>
+            <Button
+              size="sm"
+              variant="danger"
+              disabled={isBusy}
+              onClick={() => run(() => removeCoverImageAction({ postId }))}
+            >
               Remove cover
             </Button>
           </Inline>

@@ -173,7 +173,7 @@ export async function uploadFile(upload: PresignedUpload, file: File, onProgress
 Constants in `theme.constants.ts`:
 - `MAX_THEME_IMAGES = 12`
 - `MAX_IMAGE_BYTES = 3_145_728`
-- `IMAGE_MIN_PX = 400`
+- `IMAGE_MIN_PX = 300`
 - `IMAGE_MAX_PX = 6000`
 - `IMAGE_CACHE_CONTROL = "public, max-age=31536000, immutable"`
 
@@ -183,7 +183,7 @@ Every action below starts with `requireAdmin()`. On success it revalidates `/adm
 ### 3.1 Upload flow in `ThemeImagesManager`
 
 1. The admin picks one file.
-2. The browser reads its size with `createImageBitmap(file)`. If the width or height is outside 400–6000, the form
+2. The browser reads its size with `createImageBitmap(file)`. If the width or height is outside 300–6000, the form
    shows the error and stops. The error text is in 3.3.
 3. The browser calls `createImageUploadUrlAction({ themeId, contentType: file.type, sizeBytes: file.size })`.
 4. The browser runs `uploadFile(...)` and shows a progress bar.
@@ -209,7 +209,7 @@ Then return the `PresignedUpload`.
 
 | # | Check | Error |
 |---|---|---|
-| 1 | zod: `alt` 0–150 chars; `width`, `height` integers 400–6000 | field error on width/height: `"Images must be 400 to 6000 pixels wide and high."` |
+| 1 | zod: `alt` 0–150 chars; `width`, `height` integers 300–6000 | field error on width/height: `"Images must be 300 to 6000 pixels wide and high."` |
 | 2 | Theme exists | `NOT_FOUND` `"Theme not found."` |
 | 3 | `key` starts with `themeImagePrefix(themeId)` and is not already in `images` | `INVALID` `"We could not find the uploaded image. Please upload it again."` |
 | 4 | `headObject` is not `null` | same as 3 |

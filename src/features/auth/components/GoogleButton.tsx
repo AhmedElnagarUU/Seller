@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/shared/ui/Button";
+import { GoogleIcon } from "@/shared/ui/GoogleIcon";
 import { authClient } from "@/features/auth/auth-client";
 
 type GoogleButtonProps = {
@@ -18,6 +19,7 @@ export function GoogleButton({ callbackPath }: GoogleButtonProps) {
 
   return (
     <Button variant="secondary" fullWidth onClick={signInWithGoogle}>
+      <GoogleIcon />
       Continue with Google
     </Button>
   );

@@ -39,7 +39,7 @@ export function ThemeImageRow({
       <Stack>
         <Inline align="start" wrap>
           <div className="w-40">
-            <ImageFrame src={image.url} alt={image.alt} sizes="160px" />
+            <ImageFrame src={image.url} alt={image.alt} sizes="160px" aspect="43/24" />
           </div>
           {isFirst ? <Badge tone="primary">Cover</Badge> : null}
         </Inline>

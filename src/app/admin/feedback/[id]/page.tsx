@@ -14,7 +14,7 @@ import { FEEDBACK_ADMIN_STATUS_LABELS } from "@/features/feedback/feedback.const
 import { openFeedbackForAdmin } from "@/features/feedback/feedback.service";
 
 export const metadata: Metadata = {
-  title: "Feedback · Theme Store",
+  title: "Feedback · Bochke",
   robots: { index: false },
 };
 

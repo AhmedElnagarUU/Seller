@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react";
 import { buttonClasses, type ButtonSize, type ButtonVariant } from "@/shared/ui/buttonClasses";
 
 type ButtonProps = {
@@ -6,6 +7,7 @@ type ButtonProps = {
   type?: "button" | "submit";
   fullWidth?: boolean;
   disabled?: boolean;
+  icon?: LucideIcon;
   onClick?: () => void;
   children: React.ReactNode;
   name?: string;
@@ -18,6 +20,7 @@ export function Button({
   type = "button",
   fullWidth = false,
   disabled,
+  icon: Icon,
   onClick,
   children,
   name,
@@ -32,6 +35,7 @@ export function Button({
       onClick={onClick}
       className={buttonClasses({ variant, size, fullWidth })}
     >
+      {Icon ? <Icon aria-hidden="true" className="size-4" /> : null}
       {children}
     </button>
   );

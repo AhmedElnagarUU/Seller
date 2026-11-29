@@ -13,7 +13,7 @@ type AnnouncementEmailProps = {
 export function AnnouncementEmail({ name, title, body, link }: AnnouncementEmailProps) {
   const lines = body.split("\n").filter((line) => line.trim() !== "");
   return (
-    <EmailLayout preview={title} reason="you are a customer of Theme Store">
+    <EmailLayout preview={title} reason="you are a customer of Bochke">
       <Text style={EMAIL_PARAGRAPH_STYLE}>{`Hi ${name},`}</Text>
       {lines.map((line, index) => (
         <Text key={`${index}-${line}`} style={EMAIL_PARAGRAPH_STYLE}>

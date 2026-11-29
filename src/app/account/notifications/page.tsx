@@ -11,7 +11,7 @@ import { markAllNotificationsReadAction } from "@/features/notifications/notific
 import { listNotifications } from "@/features/notifications/notification.service";
 
 export const metadata: Metadata = {
-  title: "Notifications · Theme Store",
+  title: "Notifications · Bochke",
   robots: { index: false },
 };
 

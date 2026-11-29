@@ -9,7 +9,7 @@ import { VersionChangesForm } from "@/features/versions/components/admin/Version
 import { getVersionForAdmin } from "@/features/versions/version.service";
 
 export const metadata: Metadata = {
-  title: "Edit changelog · Theme Store",
+  title: "Edit changelog · Bochke",
   robots: { index: false },
 };
 

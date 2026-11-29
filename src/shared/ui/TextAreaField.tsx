@@ -16,7 +16,7 @@ type TextAreaFieldProps = {
 };
 
 const TEXTAREA_CLASSES =
-  "w-full rounded-lg border bg-surface px-4 py-3 text-base text-text placeholder:text-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
+  "w-full rounded-md border bg-surface-muted px-3 py-2 text-sm text-text placeholder:text-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 export function TextAreaField({
   label,
@@ -39,7 +39,7 @@ export function TextAreaField({
 
   return (
     <div className="flex min-w-0 flex-col gap-1">
-      <label htmlFor={fieldId} className="text-text text-sm font-medium">
+      <label htmlFor={fieldId} className="text-text-muted font-mono text-[11px] tracking-[0.12em] uppercase">
         {label}
       </label>
       <textarea

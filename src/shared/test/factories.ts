@@ -94,6 +94,7 @@ export async function createTheme(overrides: ThemeOverrides = {}): Promise<Theme
     description: "A longer description of this theme. It has more than fifty characters in it.",
     features: [],
     priceCents: 2900,
+    compareAtPriceCents: null,
     demoUrl: null,
     requirements: { wordpressMin: "6.4", phpMin: "8.1", testedUpTo: "6.8" },
     featured: false,

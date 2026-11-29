@@ -6,7 +6,7 @@ import { AnnouncementForm } from "@/features/notifications/components/admin/Anno
 import { listThemeOptionsForAdmin } from "@/features/themes/theme.service";
 
 export const metadata: Metadata = {
-  title: "New announcement · Theme Store",
+  title: "New announcement · Bochke",
   robots: { index: false },
 };
 

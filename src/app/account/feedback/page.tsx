@@ -7,7 +7,7 @@ import { FeedbackList } from "@/features/feedback/components/FeedbackList";
 import { listFeedbackForUser } from "@/features/feedback/feedback.service";
 
 export const metadata: Metadata = {
-  title: "Feedback · Theme Store",
+  title: "Feedback · Bochke",
   robots: { index: false },
 };
 

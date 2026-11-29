@@ -11,7 +11,7 @@ import { WALLET_STATUS_LABELS, WALLET_STATUS_TONES } from "@/features/wallet-pay
 import { getWalletPaymentPageData } from "@/features/wallet-payments/wallet-payment.service";
 
 export const metadata: Metadata = {
-  title: "Wallet payment · Theme Store",
+  title: "Wallet payment · Bochke",
   robots: { index: false },
 };
 

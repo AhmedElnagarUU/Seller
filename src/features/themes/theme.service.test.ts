@@ -38,6 +38,7 @@ async function buildInput(overrides: Partial<ThemeInput> = {}): Promise<ThemeInp
     features: ["Dark mode"],
     categoryId: category._id.toString(),
     priceCents: 2900,
+    compareAtPriceCents: null,
     demoUrl: null,
     wordpressMin: "6.4",
     phpMin: "8.1",
@@ -272,6 +273,36 @@ describe("getPublishedThemeBySlug", () => {
     expect(theme?.category).toEqual({ name: "Blog", slug: "blog" });
     expect(theme?.features).toEqual(["Dark mode"]);
     expect(theme?.requirements).toEqual({ wordpressMin: "6.4", phpMin: "8.1", testedUpTo: "6.8" });
+  });
+
+  it("returns compareAtPriceCents in the DTO", async () => {
+    await createThemeRow({ slug: "sale-theme", status: "published", priceCents: 4900, compareAtPriceCents: 7900 });
+    await createThemeRow({ slug: "plain-theme", status: "published" });
+
+    const onSale = await getPublishedThemeBySlug("sale-theme");
+    const plain = await getPublishedThemeBySlug("plain-theme");
+
+    expect(onSale?.priceCents).toBe(4900);
+    expect(onSale?.compareAtPriceCents).toBe(7900);
+    expect(plain?.compareAtPriceCents).toBeNull();
+  });
+});
+
+describe("createTheme/updateTheme", () => {
+  it("saves and clears compareAtPriceCents", async () => {
+    const input = await buildInput({ priceCents: 4900, compareAtPriceCents: 7900 });
+
+    const { id } = await createTheme(input);
+
+    const created = await ThemeModel.findById(id).lean();
+    expect(created?.compareAtPriceCents).toBe(7900);
+    expect(created?.priceCents).toBe(4900);
+
+    await updateTheme(id, { ...input, compareAtPriceCents: null });
+
+    const cleared = await ThemeModel.findById(id).lean();
+    expect(cleared?.compareAtPriceCents).toBeNull();
+    expect(cleared?.priceCents).toBe(4900);
   });
 });
 

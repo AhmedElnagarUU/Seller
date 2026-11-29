@@ -10,7 +10,7 @@ import { WALLET_STATUS_LABELS, WALLET_STATUS_TONES } from "@/features/wallet-pay
 import { getWalletPaymentForAdmin } from "@/features/wallet-payments/wallet-payment-review.service";
 
 export const metadata: Metadata = {
-  title: "Wallet payment · Theme Store",
+  title: "Wallet payment · Bochke",
   robots: { index: false },
 };
 

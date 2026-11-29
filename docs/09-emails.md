@@ -80,7 +80,7 @@ export class EmailRateLimitError extends Error {}   // thrown when the provider 
 ## 2. Shared layout (`EmailLayout`)
 
 ```
-[Theme Store]                                   ← text logo, links to APP_URL
+[Bochke]                                   ← text logo, links to APP_URL
 
 <content of the email>
 
@@ -182,7 +182,7 @@ Each text below is the email content inside `EmailLayout`. Lines starting with *
 > Hi `<Name>`,
 > `<announcement body>` (plain text; line breaks kept)
 > (only when `link` is set) **[Button] Learn more** → `link`
-> Reason line: `you are a customer of Theme Store`.
+> Reason line: `you are a customer of Bochke`.
 
 **#11 Feedback reply**: `sendFeedbackReplyEmail({ feedbackId })`
 > Hi `<Name>`,

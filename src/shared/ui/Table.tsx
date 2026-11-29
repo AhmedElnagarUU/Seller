@@ -5,14 +5,14 @@ type TableChildrenProps = {
 // The wrapper scrolls sideways on small screens instead of breaking the page.
 export function Table({ children }: TableChildrenProps) {
   return (
-    <div className="border-border bg-surface overflow-x-auto rounded-lg border shadow-sm">
+    <div className="border-border bg-surface overflow-x-auto rounded-md border">
       <table className="text-text w-full text-left text-sm">{children}</table>
     </div>
   );
 }
 
 export function TableHead({ children }: TableChildrenProps) {
-  return <thead className="bg-surface-muted text-text-muted">{children}</thead>;
+  return <thead className="bg-surface-muted text-text-muted border-border border-b font-mono text-[11px] tracking-[0.12em] uppercase">{children}</thead>;
 }
 
 export function TableBody({ children }: TableChildrenProps) {
@@ -20,12 +20,12 @@ export function TableBody({ children }: TableChildrenProps) {
 }
 
 export function TableRow({ children }: TableChildrenProps) {
-  return <tr className="transition-colors hover:bg-surface-muted">{children}</tr>;
+  return <tr className="hover:bg-surface-active/50 transition-colors">{children}</tr>;
 }
 
 export function TableHeaderCell({ children }: TableChildrenProps) {
   return (
-    <th scope="col" className="px-4 py-3 text-xs font-medium tracking-wide whitespace-nowrap uppercase">
+    <th scope="col" className="px-4 py-3 text-[11px] font-medium whitespace-nowrap">
       {children}
     </th>
   );

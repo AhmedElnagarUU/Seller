@@ -168,7 +168,7 @@ Each takes **one argument `unknown`** (called from client code), starts with `re
 
 ## Pages
 
-All admin pages: `requireAdmin()`, metadata title `"<Page title> · Theme Store"` with `robots: { index: false }`. An unknown theme id, a version of another theme, or an invalid id → `notFound()`.
+All admin pages: `requireAdmin()`, metadata title `"<Page title> · Bochke"` with `robots: { index: false }`. An unknown theme id, a version of another theme, or an invalid id → `notFound()`.
 - `/admin/themes/[id]` (change): below the existing content add `TextLink` `"Versions (<n>)"` → `/admin/themes/<id>/versions` (`n` from `countVersionsForTheme`). Nothing else changes.
 - `/admin/themes/[id]/versions`: `listVersionsForAdmin`; `ButtonLink` "Upload new version" → `/admin/themes/<id>/versions/new`; the table of `VersionList` (05 §5: version, date, size in MB with 1 decimal via `formatMegabytes`,
   SHA-256 = first 12 characters + `CopyTextButton` that copies the full value, notification status = job status + counts, `TextLink` "Edit changelog" → `/admin/themes/<id>/versions/<versionId>`).

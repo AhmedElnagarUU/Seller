@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PageContainer } from "@/shared/layout/PageContainer";
-import { Stack } from "@/shared/layout/Stack";
+import { env } from "@/shared/config/env";
+import { Section } from "@/shared/layout/Section";
+import { ArrowRight } from "lucide-react";
+import { ButtonLink } from "@/shared/ui/ButtonLink";
+import { CtaBand } from "@/shared/ui/CtaBand";
+import { jsonLdToHtml, productJsonLd } from "@/shared/seo/json-ld";
 import { getCurrentUser } from "@/features/auth/session";
 import { isThemeFavorite } from "@/features/favorites/favorite.service";
 import { ThemeDetail } from "@/features/themes/components/ThemeDetail";
@@ -16,11 +20,29 @@ type ThemePageProps = {
 export async function generateMetadata({ params }: ThemePageProps): Promise<Metadata> {
   const { slug } = await params;
   const theme = await getPublishedThemeBySlug(slug);
-  if (!theme) return { title: "Theme Store" };
+  if (!theme) return { title: "Bochke" };
+  const title = `${theme.name} · Bochke`;
+  const url = `${env.APP_URL}/themes/${theme.slug}`;
+  const coverImage = theme.coverImage;
   return {
-    title: `${theme.name} · Theme Store`,
+    title,
     description: theme.tagline,
-    openGraph: { images: theme.coverImage ? [theme.coverImage.url] : [] },
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description: theme.tagline,
+      url,
+      type: "website",
+      images: coverImage
+        ? [{ url: coverImage.url, width: coverImage.width, height: coverImage.height, alt: coverImage.alt }]
+        : [],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: theme.tagline,
+      images: coverImage ? [coverImage.url] : [],
+    },
   };
 }
 
@@ -32,11 +54,30 @@ export default async function ThemePage({ params }: ThemePageProps) {
   const isFavorite = user ? await isThemeFavorite(user.id, theme.id) : false;
 
   return (
-    <PageContainer width="wide">
-      <Stack gap="xl">
-        <ThemeDetail theme={theme} isLoggedIn={user !== null} isFavorite={isFavorite} />
-        <Changelog versions={await listVersionsForTheme(theme.id)} />
-      </Stack>
-    </PageContainer>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdToHtml(productJsonLd(theme, env.APP_URL)) }}
+      />
+      <ThemeDetail theme={theme} isLoggedIn={user !== null} isFavorite={isFavorite} />
+      <Changelog versions={await listVersionsForTheme(theme.id)} />
+      <Section>
+        <CtaBand
+          title={
+            <>
+              Pay once. <em>Update for life.</em>
+            </>
+          }
+          text="Download the .zip today and get every future version of this theme for free."
+        >
+          <ButtonLink href={`/checkout/${theme.slug}`} size="lg" trailingIcon={ArrowRight}>
+            Get this theme
+          </ButtonLink>
+          <ButtonLink href="/themes" size="lg" variant="secondary">
+            More themes
+          </ButtonLink>
+        </CtaBand>
+      </Section>
+    </>
   );
 }

@@ -52,8 +52,8 @@ layout classes. No business logic, no data fetching, no feature imports in any f
 | `Stack.tsx` | `gap?: "xs" \| "sm" \| "md" \| "lg" \| "xl"` (gap-1/2/4/6/10), `align?: "start" \| "center" \| "stretch"`, `children` | Vertical flex. |
 | `Inline.tsx` | `gap?` (same), `align?: "start" \| "center" \| "end"`, `justify?: "start" \| "between" \| "end" \| "center"`, `wrap?: boolean`, `children` | Horizontal flex. |
 | `Grid.tsx` | `columns: 2 \| 3 \| 4`, `gap?` (same as Stack), `children` | 1 column on mobile, `sm:grid-cols-2`, then `lg:grid-cols-<columns>`. |
-| `StoreHeader.tsx` | `accountSlot: React.ReactNode` | Store name "Theme Store" (TextLink to `/`), nav link "Themes" (`/themes`), `accountSlot` on the right. Border bottom. |
-| `StoreFooter.tsx` | none | Links: About `/about`, Contact `/contact`, Terms `/terms`, Privacy `/privacy`, Refund policy `/refund-policy`, License `/license`. Text "© <current year> Theme Store". |
+| `StoreHeader.tsx` | `accountSlot: React.ReactNode` | Store name "Bochke" (TextLink to `/`), nav link "Themes" (`/themes`), `accountSlot` on the right. Border bottom. |
+| `StoreFooter.tsx` | none | Links: About `/about`, Contact `/contact`, Terms `/terms`, Privacy `/privacy`, Refund policy `/refund-policy`, License `/license`. Text "© <current year> Bochke". |
 
 ### Changes to existing files
 
@@ -62,7 +62,7 @@ layout classes. No business logic, no data fetching, no feature imports in any f
   to skip the `<body` line of `src/app/layout.tsx` only.
   Render `<StoreHeader accountSlot={null} />`, `<main className="flex-1">{children}</main>`, `<StoreFooter />`.
   (T-003 replaces `null` with the real account menu.)
-- `src/app/page.tsx`: `PageContainer` + `Stack` + `<Heading level={1}>Theme Store</Heading>` +
+- `src/app/page.tsx`: `PageContainer` + `Stack` + `<Heading level={1}>Bochke</Heading>` +
   `<Text tone="muted">Premium WordPress themes.</Text>`.
 - `src/app/dev/ui/page.tsx` (**new**): a page that shows every component and every variant, for visual review.
   It must return `notFound()` unless `env.ENABLE_DEV_PAGES` is `true` (new env flag, default `false`; `true` in `.env.example` and CI).

@@ -5,7 +5,7 @@ import { requireAdmin } from "@/features/auth/session";
 import { CategoryForm } from "@/features/categories/components/admin/CategoryForm";
 
 export const metadata: Metadata = {
-  title: "New category · Theme Store",
+  title: "New category · Bochke",
   robots: { index: false },
 };
 

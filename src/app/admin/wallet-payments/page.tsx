@@ -12,7 +12,7 @@ import { walletPaymentsSearchParamsSchema } from "@/features/wallet-payments/wal
 import { listWalletPaymentsForAdmin } from "@/features/wallet-payments/wallet-payment-review.service";
 
 export const metadata: Metadata = {
-  title: "Wallet payments · Theme Store",
+  title: "Wallet payments · Bochke",
   robots: { index: false },
 };
 

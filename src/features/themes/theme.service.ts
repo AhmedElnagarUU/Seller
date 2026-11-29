@@ -58,6 +58,7 @@ function toFields(input: ThemeInput): themeRepository.ThemeFields {
     features: input.features,
     categoryId: input.categoryId,
     priceCents: input.priceCents,
+    compareAtPriceCents: input.compareAtPriceCents,
     demoUrl: input.demoUrl,
     requirements: { wordpressMin: input.wordpressMin, phpMin: input.phpMin, testedUpTo: input.testedUpTo },
     featured: input.featured,

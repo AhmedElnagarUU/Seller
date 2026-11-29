@@ -10,7 +10,7 @@ import { isUserDisabled } from "@/features/users/user.service";
 
 // The Better Auth instance (docs/02-architecture.md section 8). Extra user fields: docs/03-data-model.md section 3.
 export const auth = betterAuth({
-  appName: "Theme Store",
+  appName: "Bochke",
   secret: env.BETTER_AUTH_SECRET,
   baseURL: env.BETTER_AUTH_URL,
   database: mongodbAdapter(getMongoClient().db(), { client: getMongoClient() }),

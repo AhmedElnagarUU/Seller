@@ -48,7 +48,8 @@ export function ThemeImagesManager({ themeId, images }: ThemeImagesManagerProps)
     <Stack>
       <Heading level={2}>Images</Heading>
       <Text tone="muted">
-        The first image is the cover. Up to 12 images, JPG, PNG or WebP, 3 MB each, 400 to 6000 pixels.
+        The first image is the cover. Best size: 1376 x 768 pixels (43:24). Up to 12 images, JPG, PNG or WebP, 3 MB
+        each, 300 to 6000 pixels.
       </Text>
       <FormError message={upload.error ?? actionError} />
       {images.length === 0 ? <Text>No images yet.</Text> : null}

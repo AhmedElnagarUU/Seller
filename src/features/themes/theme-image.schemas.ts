@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { IMAGE_ALT_MAX, IMAGE_MAX_PX, IMAGE_MIN_PX } from "@/features/themes/theme.constants";
 
-const PIXELS_MESSAGE = "Images must be 400 to 6000 pixels wide and high.";
+const PIXELS_MESSAGE = "Images must be 300 to 6000 pixels wide and high.";
 const ALT_MESSAGE = "Use up to 150 characters.";
 
 function isImagePixels(value: number): boolean {

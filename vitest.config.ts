@@ -31,7 +31,7 @@ export default defineConfig({
       ADMIN_EMAILS: "admin@example.com",
       EMAIL_TRANSPORT: "console",
       RESEND_API_KEY: "",
-      EMAIL_FROM: "Theme Store <hello@example.com>",
+      EMAIL_FROM: "Bochke <hello@example.com>",
       SUPPORT_EMAIL: "support@example.com",
       PAYMENT_PROVIDER: "fake",
       POLAR_SERVER: "sandbox",

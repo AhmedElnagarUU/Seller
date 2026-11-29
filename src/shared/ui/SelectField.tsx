@@ -17,7 +17,7 @@ type SelectFieldProps = {
 };
 
 const SELECT_CLASSES =
-  "w-full rounded-full border bg-surface px-5 py-2.5 pr-10 text-base text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
+  "w-full h-9 rounded-md border bg-surface-muted px-3 pr-8 text-sm text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 export function SelectField({
   label,
@@ -39,7 +39,7 @@ export function SelectField({
 
   return (
     <div className="flex min-w-0 flex-col gap-1">
-      <label htmlFor={fieldId} className="text-text text-sm font-medium">
+      <label htmlFor={fieldId} className="text-text-muted font-mono text-[11px] tracking-[0.12em] uppercase">
         {label}
       </label>
       <select

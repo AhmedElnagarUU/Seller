@@ -251,3 +251,30 @@ The owner or planner answers it, updates the relevant doc, then marks it answere
 - Status: ANSWERED
 - Answer (planner, 2026-11-19): accepted as listed. Also accepted: the build step removes `.next/standalone/.env` in the same `RUN` (Next.js copies `.env` into the standalone output), so no image layer contains the env file.
 - Doc updated:
+
+### Q-027: Where to count project requests per IP (D-165)
+- Task: T-025
+- Asked by: Claude (implementing agent)
+- Question: D-165 limits requests to 3 per IP per hour "like T-021", but the T-021 limit code is built for logins and auth emails only (`authAttempts` kinds are fixed, the limits are keyed by email). The `projectRequests` fields listed by the owner have no IP.
+- Options I see: A) (used for now) a required `ip` field on `projectRequests` plus the index `{ ip: 1, createdAt: -1 }`; the service counts rows of this IP in the last hour; the IP is never shown or logged. B) add a kind `project_request` to `authAttempts` (changes the auth model and its constants). C) no stored IP, no limit.
+- Status: OPEN
+- Answer:
+- Doc updated: docs/03-data-model.md section 22 (field and index added under option A)
+
+### Q-028: `/llms.txt` sets `revalidate = 3600` but reads the database (T-026)
+- Task: T-026
+- Asked by: Claude (implementing agent)
+- Question: T-026 asks for `export const revalidate = 3600` on `src/app/llms.txt/route.ts`. That route reads the database. `sitemap.ts` uses `force-dynamic` for the same reason, and AGENTS says `pnpm build` runs in CI without a database. A GET route with `revalidate` may be prerendered at build time, which would then fail. I have not run `pnpm build` (it needs the full environment), so this is unverified.
+- Options I see: A) keep `revalidate = 3600` and confirm that `pnpm build` in CI passes. B) use `export const dynamic = "force-dynamic"` as `sitemap.ts` does (no hourly cache). C) keep `revalidate` and skip the DB during build.
+- Status: OPEN
+- Answer:
+- Doc updated:
+
+### Q-029: Home page SEO copy cannot claim block themes, page-builder freedom, support terms or PageSpeed numbers
+- Task: home page restyle (no task file)
+- Asked by: Claude (implementing agent)
+- Question: The SEO research suggests "block theme / Full Site Editing", "no page builder", support length and measured PageSpeed numbers. None of these is in docs/00-product.md or docs/01-decisions.md, so the home page does not claim them. The comparison table only uses general, hedged statements about other sellers.
+- Options I see: A) (used) leave them out. B) owner confirms the facts (are the themes block themes? support terms? measured scores?) and a planner adds them to the docs, then the copy.
+- Status: OPEN
+- Answer:
+- Doc updated:

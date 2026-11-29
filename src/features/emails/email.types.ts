@@ -4,6 +4,7 @@ export type EmailMessage = {
   html: string;
   text: string;
   templateName: string; // e.g. "ThemeUpdateEmail" — for logs and FakeEmailSender
+  replyTo?: string; // one address; when missing, replies go to env.SUPPORT_EMAIL
 };
 
 export interface EmailSender {

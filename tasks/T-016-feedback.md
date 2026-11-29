@@ -172,7 +172,7 @@ Values sent back on failure: `{ subject, message }` for `sendFeedbackAction`, `{
 
 ## Pages and components
 
-All pages: `metadata` with `robots: { index: false }` and the title `"<Page title> · Theme Store"`.
+All pages: `metadata` with `robots: { index: false }` and the title `"<Page title> · Bochke"`.
 
 **`/account/feedback`** — title `Feedback`. `requireUser("/account/feedback")`, `listFeedbackForUser(user.id)`.
 Heading level 1 "Feedback". `FeedbackForm`: `TextField` "Subject", `TextAreaField` "Message" (`rows` 6), `SubmitButton` "Send feedback" / pending `"Sending…"`;

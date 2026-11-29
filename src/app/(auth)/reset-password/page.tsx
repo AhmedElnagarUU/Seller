@@ -1,4 +1,4 @@
-import { PageContainer } from "@/shared/layout/PageContainer";
+import { AuthShell } from "@/shared/layout/AuthShell";
 import { Stack } from "@/shared/layout/Stack";
 import { Alert } from "@/shared/ui/Alert";
 import { Card } from "@/shared/ui/Card";
@@ -16,7 +16,15 @@ export default async function ResetPasswordPage({ searchParams }: ResetPasswordP
   const linkIsInvalid = !token || error === "INVALID_TOKEN";
 
   return (
-    <PageContainer width="narrow">
+    <AuthShell
+      eyebrow="Account help"
+      headline={
+        <>
+          Choose a <em>new password.</em>
+        </>
+      }
+      points={["Use a password you do not use anywhere else"]}
+    >
       <Card padding="lg">
         <Stack gap="lg">
           {linkIsInvalid ? (
@@ -32,6 +40,6 @@ export default async function ResetPasswordPage({ searchParams }: ResetPasswordP
           )}
         </Stack>
       </Card>
-    </PageContainer>
+    </AuthShell>
   );
 }

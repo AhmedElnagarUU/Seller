@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { PageContainer } from "@/shared/layout/PageContainer";
+import { AuthShell } from "@/shared/layout/AuthShell";
 import { Stack } from "@/shared/layout/Stack";
 import { safeNextPath } from "@/shared/lib/paths";
 import { Alert } from "@/shared/ui/Alert";
@@ -28,7 +28,19 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   if (await getCurrentUser()) redirect(nextPath);
 
   return (
-    <PageContainer width="narrow">
+    <AuthShell
+      eyebrow="Welcome back"
+      headline={
+        <>
+          Your themes, <em>always at hand.</em>
+        </>
+      }
+      points={[
+        "Download every theme you own, any time",
+        "Get an email when a new version is out",
+        "Save favorite themes and follow categories",
+      ]}
+    >
       <Card padding="lg">
         <Stack gap="lg">
           <Heading level={1}>Log in</Heading>
@@ -41,6 +53,6 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           </Text>
         </Stack>
       </Card>
-    </PageContainer>
+    </AuthShell>
   );
 }

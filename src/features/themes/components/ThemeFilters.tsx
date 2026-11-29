@@ -1,4 +1,5 @@
 import { Grid } from "@/shared/layout/Grid";
+import { Card } from "@/shared/ui/Card";
 import { Button } from "@/shared/ui/Button";
 import { SelectField } from "@/shared/ui/SelectField";
 import { TextField } from "@/shared/ui/TextField";
@@ -20,20 +21,22 @@ export function ThemeFilters({ q, categorySlug, sort, categories }: ThemeFilters
 
   return (
     <form action="/themes" method="get">
-      <Grid columns={4}>
-        <TextField label="Search" name="q" defaultValue={q} />
-        <SelectField
-          label="Category"
-          name="category"
-          options={categoryOptions}
-          defaultValue={categorySlug}
-          placeholder="All categories"
-        />
-        <SelectField label="Sort" name="sort" options={SORT_OPTIONS} defaultValue={sort} />
-        <div className="flex items-end">
-          <Button type="submit">Apply</Button>
-        </div>
-      </Grid>
+      <Card padding="lg">
+        <Grid columns={4}>
+          <TextField label="Search" name="q" defaultValue={q} />
+          <SelectField
+            label="Category"
+            name="category"
+            options={categoryOptions}
+            defaultValue={categorySlug}
+            placeholder="All categories"
+          />
+          <SelectField label="Sort" name="sort" options={SORT_OPTIONS} defaultValue={sort} />
+          <div className="flex items-end">
+            <Button type="submit">Apply</Button>
+          </div>
+        </Grid>
+      </Card>
     </form>
   );
 }

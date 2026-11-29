@@ -12,7 +12,7 @@ import { OwnedThemeCard } from "@/features/ownerships/components/OwnedThemeCard"
 import { listOwnedThemes } from "@/features/ownerships/ownership.service";
 
 export const metadata: Metadata = {
-  title: "My themes · Theme Store",
+  title: "My themes · Bochke",
   robots: { index: false },
 };
 

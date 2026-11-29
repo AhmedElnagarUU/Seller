@@ -33,7 +33,7 @@ export function EmailLayout({ preview, reason, children }: EmailLayoutProps) {
               href={env.APP_URL}
               style={{ color: COLORS.text, fontSize: "20px", fontWeight: "bold", textDecoration: "none" }}
             >
-              Theme Store
+              Bochke
             </Link>
           </Section>
           {children}

@@ -12,7 +12,7 @@ import { listAnnouncementJobs } from "@/features/notifications/announcement.serv
 import { AnnouncementTable } from "@/features/notifications/components/admin/AnnouncementTable";
 
 export const metadata: Metadata = {
-  title: "Notifications · Theme Store",
+  title: "Notifications · Bochke",
   robots: { index: false },
 };
 

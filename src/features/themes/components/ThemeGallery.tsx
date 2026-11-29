@@ -24,7 +24,7 @@ export function ThemeGallery({ themeName, images }: ThemeGalleryProps) {
 
   return (
     <Stack gap="sm">
-      <ImageFrame src={selectedImage.url} alt={selectedImage.alt} sizes={LARGE_IMAGE_SIZES} priority />
+      <ImageFrame src={selectedImage.url} alt={selectedImage.alt} sizes={LARGE_IMAGE_SIZES} priority aspect="43/24" />
       {images.length > 1 ? (
         <Inline gap="sm" wrap>
           {images.map((image, index) => (
@@ -39,6 +39,7 @@ export function ThemeGallery({ themeName, images }: ThemeGalleryProps) {
                   src={image.url}
                   alt={image.alt || `${themeName} image ${index + 1}`}
                   sizes={THUMBNAIL_IMAGE_SIZES}
+                  aspect="43/24"
                 />
               </div>
             </Button>

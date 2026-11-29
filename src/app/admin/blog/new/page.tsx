@@ -5,7 +5,7 @@ import { requireAdmin } from "@/features/auth/session";
 import { BlogPostForm } from "@/features/blog/components/admin/BlogPostForm";
 
 export const metadata: Metadata = {
-  title: "New post · Theme Store",
+  title: "New post · Bochke",
   robots: { index: false },
 };
 

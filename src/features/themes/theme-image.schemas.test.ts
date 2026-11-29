@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { addThemeImageSchema } from "@/features/themes/theme-image.schemas";
 
-const PIXELS_MESSAGE = "Images must be 400 to 6000 pixels wide and high.";
+const PIXELS_MESSAGE = "Images must be 300 to 6000 pixels wide and high.";
 const VALID_INPUT = {
   themeId: "665f1c2e8f1b2c3d4e5f6a7b",
   key: "theme-images/665f1c2e8f1b2c3d4e5f6a7b/0123456789abcdef.png",
@@ -17,13 +17,13 @@ function fieldErrorsOf(input: Record<string, unknown>): Record<string, string[] 
 }
 
 describe("addThemeImageSchema", () => {
-  it("accepts 400 and 6000 and refuses 399 and 6001 pixels", () => {
-    expect(addThemeImageSchema.safeParse({ ...VALID_INPUT, width: 400, height: 6000 }).success).toBe(true);
-    expect(addThemeImageSchema.safeParse({ ...VALID_INPUT, width: 6000, height: 400 }).success).toBe(true);
+  it("accepts 300 and 6000 and refuses 299 and 6001 pixels", () => {
+    expect(addThemeImageSchema.safeParse({ ...VALID_INPUT, width: 300, height: 6000 }).success).toBe(true);
+    expect(addThemeImageSchema.safeParse({ ...VALID_INPUT, width: 6000, height: 300 }).success).toBe(true);
 
-    expect(fieldErrorsOf({ ...VALID_INPUT, width: 399 })).toEqual({ width: [PIXELS_MESSAGE] });
+    expect(fieldErrorsOf({ ...VALID_INPUT, width: 299 })).toEqual({ width: [PIXELS_MESSAGE] });
     expect(fieldErrorsOf({ ...VALID_INPUT, width: 6001 })).toEqual({ width: [PIXELS_MESSAGE] });
-    expect(fieldErrorsOf({ ...VALID_INPUT, height: 399 })).toEqual({ height: [PIXELS_MESSAGE] });
+    expect(fieldErrorsOf({ ...VALID_INPUT, height: 299 })).toEqual({ height: [PIXELS_MESSAGE] });
     expect(fieldErrorsOf({ ...VALID_INPUT, height: 6001 })).toEqual({ height: [PIXELS_MESSAGE] });
   });
 

@@ -11,7 +11,7 @@ import { ORDER_STATUS_LABELS, ORDER_STATUS_TONES } from "@/features/orders/order
 import { getOrderForAdmin } from "@/features/orders/order-admin.service";
 
 export const metadata: Metadata = {
-  title: "Order · Theme Store",
+  title: "Order · Bochke",
   robots: { index: false },
 };
 

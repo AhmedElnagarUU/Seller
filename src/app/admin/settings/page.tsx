@@ -7,7 +7,7 @@ import { WalletSettingsForm } from "@/features/settings/components/admin/WalletS
 import { getWalletSettings } from "@/features/settings/settings.service";
 
 export const metadata: Metadata = {
-  title: "Settings · Theme Store",
+  title: "Settings · Bochke",
   robots: { index: false },
 };
 

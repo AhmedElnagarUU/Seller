@@ -8,7 +8,7 @@ type BlogPostListProps = {
 
 export function BlogPostList({ posts }: BlogPostListProps) {
   return (
-    <Grid columns={3}>
+    <Grid columns={3} gap="lg">
       {posts.map((post) => (
         <BlogPostCard key={post.id} post={post} />
       ))}

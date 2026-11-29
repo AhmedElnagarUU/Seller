@@ -18,7 +18,7 @@ function toResendPayload(message: EmailMessage) {
     subject: message.subject,
     html: message.html,
     text: message.text,
-    replyTo: env.SUPPORT_EMAIL,
+    replyTo: message.replyTo ?? env.SUPPORT_EMAIL,
   };
 }
 

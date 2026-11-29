@@ -14,7 +14,7 @@ import { adminThemeSearchParamsSchema } from "@/features/themes/theme.schemas";
 import { listThemesForAdmin } from "@/features/themes/theme.service";
 
 export const metadata: Metadata = {
-  title: "Themes · Theme Store",
+  title: "Themes · Bochke",
   robots: { index: false },
 };
 

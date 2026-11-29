@@ -201,7 +201,7 @@ Revenue of the two currencies is **never** added together; the DTO keeps them in
 
 ## Pages and components
 
-All pages call `requireAdmin()` and export `metadata` with `robots: { index: false }`. Titles `Dashboard · Theme Store`, `Orders · Theme Store`, `Order · Theme Store`.
+All pages call `requireAdmin()` and export `metadata` with `robots: { index: false }`. Titles `Dashboard · Bochke`, `Orders · Bochke`, `Order · Bochke`.
 
 **`/admin`** — replaces the temporary page. `requireAdmin()`, `dashboardSearchParamsSchema.parse(await searchParams)`, `getDashboard(range)`. `Stack gap="lg"`:
 1. Heading level 1 "Dashboard".

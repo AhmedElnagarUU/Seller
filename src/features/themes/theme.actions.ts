@@ -19,6 +19,7 @@ function readThemeValues(formData: FormData): Record<string, string> {
     features: readText(formData, "features"),
     categoryId: readText(formData, "categoryId"),
     price: readText(formData, "price"),
+    compareAtPrice: readText(formData, "compareAtPrice"),
     demoUrl: readText(formData, "demoUrl"),
     wordpressMin: readText(formData, "wordpressMin"),
     phpMin: readText(formData, "phpMin"),

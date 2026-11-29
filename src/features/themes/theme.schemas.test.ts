@@ -69,6 +69,32 @@ describe("themeInputSchema", () => {
     expect(messagesOf({ ...VALID_INPUT, phpMin: "eight" })).toEqual(["Use a version like 6.4."]);
     expect(messagesOf({ ...VALID_INPUT, description: "Too short" })).toEqual(["Write at least 50 characters."]);
   });
+
+  it("accepts an empty compare-at price as null and a higher one in cents", () => {
+    const empty = themeInputSchema.safeParse({ ...VALID_INPUT, compareAtPrice: "" });
+    expect(empty.data?.compareAtPriceCents).toBeNull();
+    expect(empty.data).not.toHaveProperty("compareAtPrice");
+
+    const missing = themeInputSchema.safeParse(VALID_INPUT);
+    expect(missing.data?.compareAtPriceCents).toBeNull();
+
+    const higher = themeInputSchema.safeParse({ ...VALID_INPUT, compareAtPrice: "49.50" });
+    expect(higher.data?.compareAtPriceCents).toBe(4950);
+    expect(higher.data?.priceCents).toBe(2999);
+  });
+
+  it("rejects a compare-at price that is not higher than the price (exact message)", () => {
+    const message = ["The compare-at price must be higher than the price."];
+    expect(messagesOf({ ...VALID_INPUT, compareAtPrice: "29.99" })).toEqual(message);
+    expect(messagesOf({ ...VALID_INPUT, compareAtPrice: "10" })).toEqual(message);
+
+    const result = themeInputSchema.safeParse({ ...VALID_INPUT, compareAtPrice: "10" });
+    expect(result.error?.issues[0]?.path).toEqual(["compareAtPrice"]);
+
+    const priceMessage = ["Enter a price between $1.00 and $1,000.00."];
+    expect(messagesOf({ ...VALID_INPUT, compareAtPrice: "abc" })).toEqual(priceMessage);
+    expect(messagesOf({ ...VALID_INPUT, compareAtPrice: "1000.01" })).toEqual(priceMessage);
+  });
 });
 
 describe("themeSearchParamsSchema", () => {

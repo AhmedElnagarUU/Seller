@@ -23,8 +23,8 @@ function StatCard({ label, value }: StatCardProps) {
   return (
     <Card>
       <Stack gap="xs">
-        <Text tone="muted">{label}</Text>
-        <Text size="lg" weight="bold">
+        <Text size="label" tone="muted">{label}</Text>
+        <Text size="stat" weight="bold">
           {value}
         </Text>
       </Stack>

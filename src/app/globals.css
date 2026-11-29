@@ -1,6 +1,70 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
 
+/* Dark only: makes native form controls and scrollbars dark. */
+:root {
+  color-scheme: dark;
+}
+
+/* Smooth jumps to #anchors, but not for visitors who prefer reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The slow strip on the home page (Marquee component). */
+@theme {
+  --animate-marquee: marquee 55s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  @keyframes float {
+    50% {
+      translate: 0 -14px;
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+/* Thin, quiet scrollbars (dashboard style). */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* Dashboard pages (account + admin) on desktop: the page itself never scrolls; only the sidebar and the content do. */
+@media (min-width: 64rem) {
+  body:has([data-surface="dashboard"]) {
+    height: 100dvh;
+    overflow: hidden;
+  }
+  body:has([data-surface="dashboard"]) > footer {
+    display: none;
+  }
+}
+
 @layer base {
   img,
   video {

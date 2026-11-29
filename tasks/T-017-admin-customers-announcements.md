@@ -272,7 +272,7 @@ audience `"Choose who gets this announcement."`, theme `"Choose a theme."`.
 
 ## Pages and components
 
-All admin pages call `requireAdmin()` and export `metadata` with `robots: { index: false }`; titles `Customers · Theme Store`, `Customer · Theme Store`, `Notifications · Theme Store`, `New announcement · Theme Store`.
+All admin pages call `requireAdmin()` and export `metadata` with `robots: { index: false }`; titles `Customers · Bochke`, `Customer · Bochke`, `Notifications · Bochke`, `New announcement · Bochke`.
 
 **`/admin/customers?q=&status=&page=`** — copy the structure of `app/admin/themes/page.tsx`: Heading level 1 "Customers"; tab links (`ButtonLink size="sm"`) "All", "Active", "Disabled"; GET search form (`TextField` "Search", `Button` "Search", keeps `status`);
 `CustomerTable` columns Name (`TextLink` → `/admin/customers/<id>`), Email, Country (the 2-letter code, or `—`), Themes owned, Joined (`formatDate`), Status (`Badge`: "Active" tone success / "Disabled" tone danger); `Pagination` keeping the params. Empty: Text of 17-A.

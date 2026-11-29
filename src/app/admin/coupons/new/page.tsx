@@ -6,7 +6,7 @@ import { CouponForm } from "@/features/coupons/components/admin/CouponForm";
 import { listThemesForCouponChoice } from "@/features/themes/theme.service";
 
 export const metadata: Metadata = {
-  title: "New coupon · Theme Store",
+  title: "New coupon · Bochke",
   robots: { index: false },
 };
 

@@ -4,7 +4,7 @@ import { InfoPage } from "@/features/content/components/InfoPage";
 import { getInfoPage } from "@/features/content/content.service";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: "Refund Policy · Theme Store" };
+  return { title: "Refund Policy · Bochke" };
 }
 
 export default async function RefundPolicyPage() {

@@ -1,6 +1,7 @@
 "use client";
 
 import clsx from "clsx";
+import { ChevronsLeft, ChevronsRight, Menu } from "lucide-react";
 import { useId, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { buttonClasses } from "@/shared/ui/buttonClasses";
 
@@ -9,9 +10,11 @@ type SidebarFrameProps = {
 };
 
 const TOGGLE_CLASSES = buttonClasses({ variant: "secondary", size: "md", fullWidth: false });
+const DESKTOP_TOGGLE_CLASSES =
+  "inline-flex items-center justify-center rounded-button bg-transparent px-3.5 py-2 text-sm font-semibold text-highlight transition-colors hover:text-highlight-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 // Collapsible side menu, used by the account and admin pages.
-// Desktop (lg and up): a column on the left that can be hidden. Smaller screens: a "Menu" button opens the links as a panel above the page.
+// Desktop (lg and up): a full-height panel on the left that can be hidden. Smaller screens: a "Menu" button opens the links as a panel above the page.
 export function SidebarFrame({ children }: SidebarFrameProps) {
   const panelId = useId();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -30,7 +33,7 @@ export function SidebarFrame({ children }: SidebarFrameProps) {
     <div
       onKeyDown={handleKeyDown}
       className={clsx(
-        "flex w-full flex-col gap-3 lg:sticky lg:top-6 lg:shrink-0 lg:self-start",
+        "lg:border-border lg:bg-background flex w-full flex-col gap-3 p-4 pb-0 lg:h-full lg:shrink-0 lg:overflow-y-auto lg:border-r lg:p-4",
         isDesktopOpen ? "lg:w-64" : "lg:w-auto",
       )}
     >
@@ -42,23 +45,29 @@ export function SidebarFrame({ children }: SidebarFrameProps) {
           onClick={() => setIsMobileOpen(!isMobileOpen)}
           className={clsx(TOGGLE_CLASSES, "lg:hidden")}
         >
+          <Menu aria-hidden="true" className="size-4" />
           Menu
         </button>
         <button
           type="button"
           aria-expanded={isDesktopOpen}
           aria-controls={panelId}
+          aria-label={isDesktopOpen ? "Hide menu" : "Show menu"}
           onClick={() => setIsDesktopOpen(!isDesktopOpen)}
-          className={clsx(TOGGLE_CLASSES, "max-lg:hidden")}
+          className={clsx(DESKTOP_TOGGLE_CLASSES, "max-lg:hidden")}
         >
-          {isDesktopOpen ? "Hide menu" : "Show menu"}
+          {isDesktopOpen ? (
+            <ChevronsLeft aria-hidden="true" className="size-5" />
+          ) : (
+            <ChevronsRight aria-hidden="true" className="size-5" />
+          )}
         </button>
       </div>
       <div
         id={panelId}
         onClick={handlePanelClick}
         className={clsx(
-          "flex flex-col",
+          "border-border bg-surface flex flex-col rounded-md border p-2 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0",
           isMobileOpen ? null : "max-lg:hidden",
           isDesktopOpen ? null : "lg:hidden",
         )}

@@ -7,7 +7,7 @@ import { getThemeForAdmin } from "@/features/themes/theme.service";
 import { VersionForm } from "@/features/versions/components/admin/VersionForm";
 
 export const metadata: Metadata = {
-  title: "Upload a new version · Theme Store",
+  title: "Upload a new version · Bochke",
   robots: { index: false },
 };
 

@@ -117,6 +117,8 @@ const themeSchema = new Schema(
       max: MAX_PRICE_CENTS,
       validate: Number.isInteger,
     },
+    // Optional "was" price in US cents, shown struck through. Must be higher than priceCents when set.
+    compareAtPriceCents: { type: Number, default: null },
     // Display order. The first image is the cover.
     images: { type: [themeImageSchema], default: [], validate: [hasAtMostImages, hasUniqueImageKeys] },
     // Link to a live demo (https only).

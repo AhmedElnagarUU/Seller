@@ -14,7 +14,7 @@ import { customerSearchParamsSchema } from "@/features/users/user.schemas";
 import { listCustomers } from "@/features/users/user.service";
 
 export const metadata: Metadata = {
-  title: "Customers · Theme Store",
+  title: "Customers · Bochke",
   robots: { index: false },
 };
 

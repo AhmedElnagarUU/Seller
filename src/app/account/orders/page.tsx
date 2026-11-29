@@ -11,7 +11,7 @@ import { WalletPaymentTable } from "@/features/wallet-payments/components/Wallet
 import { listWalletPaymentsForUser } from "@/features/wallet-payments/wallet-payment.service";
 
 export const metadata: Metadata = {
-  title: "Orders · Theme Store",
+  title: "Orders · Bochke",
   robots: { index: false },
 };
 

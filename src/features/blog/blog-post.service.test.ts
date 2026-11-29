@@ -51,7 +51,12 @@ describe("updatePost", () => {
   it("changes the fields", async () => {
     const post = await insertPost();
 
-    await updatePost(post._id.toString(), { title: "New title", slug: "new-title", excerpt: "A new excerpt.", body: "New" });
+    await updatePost(post._id.toString(), {
+      title: "New title",
+      slug: "new-title",
+      excerpt: "A new excerpt.",
+      body: "New",
+    });
 
     const saved = await BlogPostModel.findById(post._id).lean();
     expect(saved?.title).toBe("New title");

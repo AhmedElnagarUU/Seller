@@ -13,8 +13,8 @@ const BASE_CLASSES =
   "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 const TONE_CLASSES: Record<TextLinkTone, string> = {
-  primary: "text-primary hover:text-primary-hover",
-  muted: "text-text-muted hover:text-text",
+  primary: "text-text",
+  muted: "text-text-muted hover:text-text-strong",
 };
 
 export function TextLink({ href, children, tone = "primary" }: TextLinkProps) {

@@ -213,7 +213,7 @@ export type CheckoutPageData =
 
 ## Pages
 
-All pages export `metadata` with `robots: { index: false }`; titles `Checkout · Theme Store`, `Payment · Theme Store`, `Orders · Theme Store`.
+All pages export `metadata` with `robots: { index: false }`; titles `Checkout · Bochke`, `Payment · Bochke`, `Orders · Bochke`.
 
 | URL | Behaviour |
 |---|---|

@@ -9,7 +9,7 @@ import { CouponTable } from "@/features/coupons/components/admin/CouponTable";
 import { listCouponsForAdmin } from "@/features/coupons/coupon.service";
 
 export const metadata: Metadata = {
-  title: "Coupons · Theme Store",
+  title: "Coupons · Bochke",
   robots: { index: false },
 };
 

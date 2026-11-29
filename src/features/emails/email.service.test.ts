@@ -327,7 +327,7 @@ describe("buildAnnouncementEmail", () => {
     for (const part of [withLink.html, withLink.text]) {
       expect(part).toContain("Learn more");
       expect(part).toContain("http://localhost:3000/themes");
-      expect(part).toContain("You get this email because you are a customer of Theme Store.");
+      expect(part).toContain("You get this email because you are a customer of Bochke.");
       expect(part).toContain("http://localhost:3000/account/settings");
     }
     for (const part of [withoutLink.html, withoutLink.text]) {

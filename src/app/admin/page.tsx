@@ -10,7 +10,7 @@ import { TopThemesLists } from "@/features/orders/components/admin/TopThemesList
 import { WaitingForYou } from "@/features/orders/components/admin/WaitingForYou";
 
 export const metadata: Metadata = {
-  title: "Dashboard · Theme Store",
+  title: "Dashboard · Bochke",
   robots: { index: false },
 };
 

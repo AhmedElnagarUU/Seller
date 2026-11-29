@@ -17,7 +17,7 @@ import { getPublishChecklist } from "@/features/themes/theme-publish.service";
 import { countVersionsForTheme } from "@/features/versions/version.service";
 
 export const metadata: Metadata = {
-  title: "Edit theme · Theme Store",
+  title: "Edit theme · Bochke",
   robots: { index: false },
 };
 

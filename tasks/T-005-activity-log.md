@@ -147,7 +147,7 @@ path for that type is not `null`; otherwise `null`. Example: `{ targetType: "the
 ## Page `/admin/activity?action=&customer=&page=`
 
 `requireAdmin()`, then `activitySearchParamsSchema.parse(await searchParams)`, then
-`listActivity({ action, customerEmail: customer, page })`. Metadata title `"Activity · Theme Store"`, `robots: { index: false }`.
+`listActivity({ action, customerEmail: customer, page })`. Metadata title `"Activity · Bochke"`, `robots: { index: false }`.
 Copy `src/app/admin/themes/page.tsx` for the structure and a `buildHref(action, customer, page)` that keeps both filters.
 
 - `Heading level 1` "Activity".

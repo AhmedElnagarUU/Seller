@@ -69,7 +69,7 @@ export function OwnedThemeCard({ owned }: OwnedThemeCardProps) {
     <Card>
       <Stack gap="sm">
         {theme.coverImage ? (
-          <ImageFrame src={theme.coverImage.url} alt={theme.coverImage.alt} sizes={CARD_IMAGE_SIZES} />
+          <ImageFrame src={theme.coverImage.url} alt={theme.coverImage.alt} sizes={CARD_IMAGE_SIZES} aspect="43/24" />
         ) : (
           <div aria-hidden="true">
             <ThemeImagePlaceholder themeName={theme.name} />

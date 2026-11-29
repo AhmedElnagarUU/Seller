@@ -97,6 +97,19 @@ export function ThemeForm({ theme, categoryOptions }: ThemeFormProps) {
           errors={fieldErrors?.price}
         />
         <TextField
+          label="Compare-at price (optional)"
+          name="compareAtPrice"
+          type="number"
+          step="0.01"
+          inputMode="decimal"
+          defaultValue={valueOf(
+            "compareAtPrice",
+            theme?.compareAtPriceCents ? toDollarText(theme.compareAtPriceCents) : "",
+          )}
+          hint="Shown struck through. Leave empty for no discount."
+          errors={fieldErrors?.compareAtPrice}
+        />
+        <TextField
           label="Demo URL"
           name="demoUrl"
           type="url"

@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { PageContainer } from "@/shared/layout/PageContainer";
+import { AuthShell } from "@/shared/layout/AuthShell";
 import { Stack } from "@/shared/layout/Stack";
 import { getCountryOptions, isCountryCode } from "@/shared/lib/countries";
 import { Card } from "@/shared/ui/Card";
@@ -18,7 +18,19 @@ export default async function RegisterPage() {
   const defaultCountry = isCountryCode(detectedCountry) ? detectedCountry : "";
 
   return (
-    <PageContainer width="narrow">
+    <AuthShell
+      eyebrow="Create an account"
+      headline={
+        <>
+          One account. <em>Every update.</em>
+        </>
+      }
+      points={[
+        "Buy a theme once and keep it for life",
+        "Download every future version for free",
+        "Pay by card, or with an Egyptian wallet in Egypt",
+      ]}
+    >
       <Card padding="lg">
         <Stack gap="lg">
           <Heading level={1}>Create your account</Heading>
@@ -30,6 +42,6 @@ export default async function RegisterPage() {
           </Text>
         </Stack>
       </Card>
-    </PageContainer>
+    </AuthShell>
   );
 }

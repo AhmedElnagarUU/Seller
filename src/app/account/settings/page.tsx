@@ -12,7 +12,7 @@ import { EmailPreferencesForm } from "@/features/users/components/EmailPreferenc
 import { PasswordForm } from "@/features/users/components/PasswordForm";
 import { ProfileForm } from "@/features/users/components/ProfileForm";
 
-export const metadata: Metadata = { title: "Settings · Theme Store", robots: { index: false } };
+export const metadata: Metadata = { title: "Settings · Bochke", robots: { index: false } };
 
 export default async function AccountSettingsPage() {
   const user = await requireUser("/account/settings");

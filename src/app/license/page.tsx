@@ -4,7 +4,7 @@ import { InfoPage } from "@/features/content/components/InfoPage";
 import { getInfoPage } from "@/features/content/content.service";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: "License · Theme Store" };
+  return { title: "License · Bochke" };
 }
 
 export default async function LicensePage() {

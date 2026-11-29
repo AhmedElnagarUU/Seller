@@ -8,7 +8,16 @@ import { ThemeModel, type ThemeRecord } from "@/features/themes/theme.model";
 // The fields an admin can write. Status, images, versions, stats and provider are never part of it.
 export type ThemeFields = Pick<
   ThemeRecord,
-  "name" | "slug" | "tagline" | "description" | "features" | "priceCents" | "demoUrl" | "requirements" | "featured"
+  | "name"
+  | "slug"
+  | "tagline"
+  | "description"
+  | "features"
+  | "priceCents"
+  | "compareAtPriceCents"
+  | "demoUrl"
+  | "requirements"
+  | "featured"
 > & { categoryId: string };
 
 // One picture of a theme as it is saved.

@@ -1,7 +1,7 @@
 import { formatDate } from "@/shared/lib/dates";
-import { formatPrice } from "@/shared/lib/money";
 import { Badge } from "@/shared/ui/Badge";
 import { ImageFrame } from "@/shared/ui/ImageFrame";
+import { PriceTag } from "@/shared/ui/PriceTag";
 import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "@/shared/ui/Table";
 import { TextLink } from "@/shared/ui/TextLink";
 import { THEME_STATUS_LABELS } from "@/features/themes/theme.constants";
@@ -32,8 +32,8 @@ export function ThemeTable({ themes }: ThemeTableProps) {
           <TableRow key={theme.id}>
             <TableCell>
               {theme.coverImage ? (
-                <div className="w-16">
-                  <ImageFrame src={theme.coverImage.url} alt={theme.coverImage.alt} sizes="64px" />
+                <div className="w-28">
+                  <ImageFrame src={theme.coverImage.url} alt={theme.coverImage.alt} sizes="112px" aspect="43/24" />
                 </div>
               ) : (
                 "—"
@@ -43,7 +43,9 @@ export function ThemeTable({ themes }: ThemeTableProps) {
             <TableCell>
               <Badge>{THEME_STATUS_LABELS[theme.status]}</Badge>
             </TableCell>
-            <TableCell>{formatPrice(theme.priceCents, "usd")}</TableCell>
+            <TableCell>
+              <PriceTag priceCents={theme.priceCents} compareAtPriceCents={theme.compareAtPriceCents} size="sm" />
+            </TableCell>
             <TableCell>{theme.latestVersion ?? "—"}</TableCell>
             <TableCell>{theme.salesCount}</TableCell>
             <TableCell>{theme.downloadCount}</TableCell>

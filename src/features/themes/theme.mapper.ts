@@ -29,9 +29,11 @@ export function toThemeCardDTO(theme: ThemeRecord, categoryName: string): ThemeC
     name: theme.name,
     tagline: theme.tagline,
     priceCents: theme.priceCents,
+    compareAtPriceCents: theme.compareAtPriceCents ?? null,
     coverImage: firstImage ? toThemeImageDTO(firstImage) : null,
     categoryName,
     latestVersion: theme.latestVersion?.version ?? null,
+    demoUrl: theme.demoUrl ?? null,
   };
 }
 
@@ -41,7 +43,6 @@ export function toThemeDetailDTO(theme: ThemeRecord, category: CategoryDTO): The
     description: theme.description,
     features: theme.features,
     images: theme.images.map(toThemeImageDTO),
-    demoUrl: theme.demoUrl ?? null,
     requirements: {
       wordpressMin: theme.requirements.wordpressMin,
       phpMin: theme.requirements.phpMin,
@@ -63,6 +64,7 @@ export function toThemeAdminDTO(theme: ThemeRecord): ThemeAdminDTO {
     features: theme.features,
     categoryId: theme.categoryId.toString(),
     priceCents: theme.priceCents,
+    compareAtPriceCents: theme.compareAtPriceCents ?? null,
     demoUrl: theme.demoUrl ?? null,
     wordpressMin: theme.requirements.wordpressMin,
     phpMin: theme.requirements.phpMin,
@@ -81,6 +83,7 @@ export function toThemeAdminListItemDTO(theme: ThemeRecord): ThemeAdminListItemD
     name: theme.name,
     status: theme.status,
     priceCents: theme.priceCents,
+    compareAtPriceCents: theme.compareAtPriceCents ?? null,
     latestVersion: theme.latestVersion?.version ?? null,
     salesCount: theme.stats.salesCount,
     downloadCount: theme.stats.downloadCount,
