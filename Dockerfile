@@ -22,6 +22,9 @@ RUN --mount=type=secret,id=appenv,target=/app/.env pnpm build && rm -f .next/sta
 
 FROM node:22.21.1-slim AS runner
 ENV NODE_ENV=production
+# The Next.js standalone server listens on $HOSTNAME. Docker sets it to the container name, so listen on every address.
+ENV HOSTNAME=0.0.0.0
+ENV PORT=3000
 WORKDIR /app
 RUN groupadd --gid 1001 app && useradd --uid 1001 --gid app --no-create-home app
 COPY --from=build --chown=app:app /app/.next/standalone ./
