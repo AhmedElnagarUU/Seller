@@ -11,7 +11,7 @@ Code must follow them. If code and docs disagree, the docs win (or the docs get 
 | `03-data-model.md` | Every Mongoose model, field by field, with indexes | Draft — updated with new collections |
 | `04-api.md` | Dropped: inputs and errors of each action are in the task files and feature docs | — |
 | `05-pages.md` | Every page (store, account, admin): URL, guard, data, content, empty states | Draft — under review |
-| `06-payments.md` | Card (Polar) + Egyptian wallet payments, coupons, webhooks, refunds | Draft — under review |
+| `06-payments.md` | Card (Polar) payments, coupons, webhooks, refunds (Egyptian wallet hidden, D-171) | Draft — under review |
 | `07-delivery-updates.md` | File storage (Cloudflare R2), uploads, versions, downloads, R2 + MinIO setup | Draft — under review |
 | `08-admin.md` | Merged into `05-pages.md` section 5 | — |
 | `09-emails.md` | Every email and notification job: trigger, subject, content, batching | Draft — under review |

@@ -21,6 +21,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Badge } from "@/shared/ui/Badge";
 import { TextLink } from "@/shared/ui/TextLink";
+import { WALLET_PAYMENTS_ENABLED } from "@/features/wallet-payments/wallet-payment.constants";
 
 const ADMIN_LINKS: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/admin", icon: LayoutDashboard, label: "Dashboard" },
@@ -53,7 +54,7 @@ export function AdminNav({ badges = {} }: AdminNavProps) {
   return (
     <nav aria-label="Admin" className="flex flex-col gap-0.5">
       <p className="text-text-muted px-3 pb-2 font-mono text-[10px] tracking-[0.18em] uppercase">Admin</p>
-      {ADMIN_LINKS.map((link) => {
+      {ADMIN_LINKS.filter((link) => WALLET_PAYMENTS_ENABLED || link.href !== "/admin/wallet-payments").map((link) => {
         const isCurrent = pathname === link.href;
         return (
           <span key={link.href} className="flex items-center gap-1">

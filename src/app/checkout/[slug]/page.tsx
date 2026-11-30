@@ -10,6 +10,7 @@ import { CouponField } from "@/features/payments/components/CouponField";
 import { PaymentMethodPicker } from "@/features/payments/components/PaymentMethodPicker";
 import { checkoutSearchParamsSchema } from "@/features/payments/checkout.schemas";
 import { getCheckoutPageData } from "@/features/payments/checkout.service";
+import { WALLET_PAYMENTS_ENABLED } from "@/features/wallet-payments/wallet-payment.constants";
 
 export const metadata: Metadata = {
   title: "Checkout · Bochke",
@@ -44,7 +45,7 @@ export default async function CheckoutPage({ params, searchParams }: CheckoutPag
       <Stack gap="lg">
         <CheckoutSummary theme={data.theme} quote={data.quote} finalPriceCents={data.finalPriceCents} />
         <CouponField slug={data.theme.slug} couponCode={data.couponCode} error={data.couponError} />
-        <PaymentMethodPicker slug={data.theme.slug} couponCode={data.couponCode} wallet={data.wallet} />
+        <PaymentMethodPicker slug={data.theme.slug} couponCode={data.couponCode} wallet={WALLET_PAYMENTS_ENABLED ? data.wallet : null} />
       </Stack>
     </CenteredShell>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Inline } from "@/shared/layout/Inline";
 import { Stack } from "@/shared/layout/Stack";
 import { ButtonLink } from "@/shared/ui/ButtonLink";
@@ -7,7 +8,7 @@ import { Pagination } from "@/shared/ui/Pagination";
 import { Text } from "@/shared/ui/Text";
 import { requireAdmin } from "@/features/auth/session";
 import { WalletPaymentAdminTable } from "@/features/wallet-payments/components/admin/WalletPaymentAdminTable";
-import { WALLET_TAB_LABELS, WALLET_TABS, type WalletTab } from "@/features/wallet-payments/wallet-payment.constants";
+import { WALLET_TAB_LABELS, WALLET_TABS, type WalletTab, WALLET_PAYMENTS_ENABLED } from "@/features/wallet-payments/wallet-payment.constants";
 import { walletPaymentsSearchParamsSchema } from "@/features/wallet-payments/wallet-payment.schemas";
 import { listWalletPaymentsForAdmin } from "@/features/wallet-payments/wallet-payment-review.service";
 
@@ -29,6 +30,7 @@ function buildHref(tab: WalletTab, page: number): string {
 const TAB_KEYS = Object.keys(WALLET_TABS) as WalletTab[];
 
 export default async function AdminWalletPaymentsPage({ searchParams }: AdminWalletPaymentsPageProps) {
+  if (!WALLET_PAYMENTS_ENABLED) notFound();
   await requireAdmin();
   const { tab, page } = walletPaymentsSearchParamsSchema.parse(await searchParams);
   const result = await listWalletPaymentsForAdmin({ tab, page });

@@ -1,6 +1,8 @@
 # 05 — Pages (store, account, admin)
 
 Every page of the site: URL, who can open it, where its data comes from, what it shows, and its actions.
+
+> **Wallet pages are hidden (D-171).** While `WALLET_PAYMENTS_ENABLED` is `false`, `/account/wallet-payments/[id]`, `/admin/wallet-payments` and `/admin/wallet-payments/[id]` return 404. The wallet menu item, the wallet box and stat on `/account`, wallet payments on `/account/orders` and `/admin/customers/[id]`, the "Waiting for you" wallet link and the wallet form on `/admin/settings` are not shown. Checkout shows only the card option.
 This doc replaces the planned `08-admin.md` (admin pages are in section 5).
 Payment pages are in `06-payments.md`, upload screens in `07-delivery-updates.md`, texts of emails in `09-emails.md`.
 

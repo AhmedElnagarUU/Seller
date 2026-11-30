@@ -19,8 +19,7 @@ We sell premium WordPress themes as digital downloads (a .zip file). We do not s
 
 - You pay once for each theme. There is no subscription.
 - Prices are in US dollars (USD). Coupons may lower the price.
-- **Card and international payments** are handled by our payment partner Polar. Polar acts as the reseller (Merchant of Record) for these payments. Polar collects the payment, handles sales tax or VAT where it applies, and sends you the receipt. Polar's own terms apply to the payment.
-- **Egyptian wallet payments (Vodafone Cash, InstaPay):** if your country is Egypt, you may pay by manual transfer. The price is shown in Egyptian pounds (EGP), based on our exchange rate at the time of your request. You send the money and upload proof of payment. We check it by hand and approve or reject it. We may reject a payment that cannot be confirmed, and we will tell you the reason.
+- **Card payments** are handled by our payment partner Polar. Polar acts as the reseller (Merchant of Record) for these payments. Polar collects the payment, handles sales tax or VAT where it applies, and sends you the receipt. Polar's own terms apply to the payment.
 - You get access to the theme only after the payment is confirmed.
 
 ## 4. Downloads and updates

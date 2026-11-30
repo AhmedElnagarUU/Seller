@@ -21,9 +21,8 @@ Rights you have under the law of your country are not affected. [OWNER / LAWYER:
 ## 3. How we process a refund
 
 - **Card payments:** we refund through Polar, to the card you used. Polar is the seller of record for the payment. The money usually reaches your bank in [OWNER: e.g. 5–10 business days], depending on your bank.
-- **Egyptian wallet payments:** we send the money back by hand to the wallet you paid from, in Egyptian pounds (EGP), the same amount you paid. The refund is **not** changed for exchange-rate differences.
 
-You will not get a refund for fees charged by your bank or wallet. [OWNER: confirm.]
+You will not get a refund for fees charged by your bank. [OWNER: confirm.]
 
 ## 4. What happens to your access
 
@@ -32,7 +31,7 @@ You will not get a refund for fees charged by your bank or wallet. [OWNER: confi
 
 ## 5. Failed or rejected payments
 
-If a wallet payment is rejected, you were not charged by us. You will get the reason by email and notification, and you can send a new request. If you sent money and think a rejection is wrong, write to [SUPPORT EMAIL].
+If a card payment fails, you were not charged by us and you can try again. If money left your account and you did not get your theme, write to [SUPPORT EMAIL].
 
 ## 6. Contact
 

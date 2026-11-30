@@ -28,7 +28,7 @@ export default async function RegisterPage() {
       points={[
         "Buy a theme once and keep it for life",
         "Download every future version for free",
-        "Pay by card, or with an Egyptian wallet in Egypt",
+        "Pay securely by card",
       ]}
     >
       <Card padding="lg">

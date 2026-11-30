@@ -13,7 +13,7 @@ Written 2026-11-20, after all 21 build tasks were finished and merged, before la
 ## 1. What we are building
 
 A store where **one seller (the owner) sells premium WordPress themes**. A customer pays once per theme and can
-download every future version for life. Customers in Egypt can also pay with an Egyptian wallet.
+download every future version for life. Payment is by card through Polar. (The Egyptian wallet option is hidden since D-171.)
 
 The whole product follows one idea: **keep it small enough for one person to run.** Most decisions below choose the
 simpler option, even when a bigger system would look more "complete".
@@ -107,7 +107,10 @@ simpler option, even when a bigger system would look more "complete".
 - **Why:** One coupon system for both card and wallet payments.
 - **Refs:** D-103, D-009.
 
-### 3.5 Egyptian wallet payments (manual)
+### 3.5 Egyptian wallet payments (manual) — hidden since 2026-11-30 (D-171)
+- **Update:** The owner hid this payment method. Polar card checkout is the only way to pay. The code, models, tests and
+  e2e files are kept behind one constant, `WALLET_PAYMENTS_ENABLED`, so it can be turned back on. PayPal may be added
+  later (not decided, no code). The text below is the original reasoning.
 - **Decision:** Customers whose country is Egypt can pay by Vodafone Cash / InstaPay transfer: they get a reference
   code, send the money, upload a screenshot; you approve or reject in the admin.
 - **Why:** Polar does not support these wallets, and many Egyptian customers have no international card.

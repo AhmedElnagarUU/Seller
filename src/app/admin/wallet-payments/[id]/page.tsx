@@ -6,7 +6,7 @@ import { Badge } from "@/shared/ui/Badge";
 import { Heading } from "@/shared/ui/Heading";
 import { requireAdmin } from "@/features/auth/session";
 import { WalletReviewPanel } from "@/features/wallet-payments/components/admin/WalletReviewPanel";
-import { WALLET_STATUS_LABELS, WALLET_STATUS_TONES } from "@/features/wallet-payments/wallet-payment.constants";
+import { WALLET_STATUS_LABELS, WALLET_STATUS_TONES, WALLET_PAYMENTS_ENABLED } from "@/features/wallet-payments/wallet-payment.constants";
 import { getWalletPaymentForAdmin } from "@/features/wallet-payments/wallet-payment-review.service";
 
 export const metadata: Metadata = {
@@ -19,6 +19,7 @@ type AdminWalletPaymentPageProps = {
 };
 
 export default async function AdminWalletPaymentPage({ params }: AdminWalletPaymentPageProps) {
+  if (!WALLET_PAYMENTS_ENABLED) notFound();
   await requireAdmin();
   const { id } = await params;
   const payment = await getWalletPaymentForAdmin(id);

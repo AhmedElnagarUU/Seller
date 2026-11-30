@@ -8,6 +8,7 @@ import { OrderTable } from "@/features/orders/components/OrderTable";
 import { orderListSearchParamsSchema } from "@/features/orders/order.schemas";
 import { listOrdersForUser } from "@/features/orders/order.service";
 import { WalletPaymentTable } from "@/features/wallet-payments/components/WalletPaymentTable";
+import { WALLET_PAYMENTS_ENABLED } from "@/features/wallet-payments/wallet-payment.constants";
 import { listWalletPaymentsForUser } from "@/features/wallet-payments/wallet-payment.service";
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export default async function AccountOrdersPage({ searchParams }: AccountOrdersP
   const { page } = orderListSearchParamsSchema.parse(await searchParams);
   const [orders, walletPayments] = await Promise.all([
     listOrdersForUser(user.id, page),
-    listWalletPaymentsForUser(user.id),
+    WALLET_PAYMENTS_ENABLED ? listWalletPaymentsForUser(user.id) : Promise.resolve([]),
   ]);
 
   return (

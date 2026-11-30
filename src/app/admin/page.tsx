@@ -8,6 +8,7 @@ import { LatestActivity } from "@/features/orders/components/admin/LatestActivit
 import { SalesTables } from "@/features/orders/components/admin/SalesTables";
 import { TopThemesLists } from "@/features/orders/components/admin/TopThemesLists";
 import { WaitingForYou } from "@/features/orders/components/admin/WaitingForYou";
+import { WALLET_PAYMENTS_ENABLED } from "@/features/wallet-payments/wallet-payment.constants";
 
 export const metadata: Metadata = {
   title: "Dashboard · Bochke",
@@ -33,7 +34,7 @@ export default async function AdminDashboardPage({ searchParams }: AdminDashboar
         byDownloads={dashboard.topThemesByDownloads}
       />
       <WaitingForYou
-        walletPaymentsToReview={dashboard.walletPaymentsToReview}
+        walletPaymentsToReview={WALLET_PAYMENTS_ENABLED ? dashboard.walletPaymentsToReview : null}
         newFeedbackCount={dashboard.newFeedbackCount}
       />
       <LatestActivity activity={dashboard.latestActivity} />

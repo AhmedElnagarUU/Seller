@@ -1,4 +1,8 @@
-export const WALLET_PAYMENT_STATUSES = ["awaiting_payment", "submitted", "approved", "rejected", "cancelled"] as const;
+// The one switch for Egyptian wallet payments. Hidden by owner decision D-171; the code is kept for later.
+// Polar card checkout is the only payment method while this is false.
+export const WALLET_PAYMENTS_ENABLED = false;
+
+export const WALLET_PAYMENT_STATUSES =["awaiting_payment", "submitted", "approved", "rejected", "cancelled"] as const;
 export type WalletPaymentStatus = (typeof WALLET_PAYMENT_STATUSES)[number];
 
 export const WALLET_REFERENCE_PATTERN = /^TS-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{6}$/;

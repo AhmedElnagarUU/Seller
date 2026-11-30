@@ -4,7 +4,7 @@
 
 A website where **one seller** (the owner) sells **premium WordPress themes**.
 A customer pays **once** for a theme, downloads it as a `.zip` file, and can download every future version for free, forever.
-Customers in Egypt can also pay with an **Egyptian mobile wallet** (manual transfer, approved by the owner).
+Customers pay by **card through Polar**. (The Egyptian mobile wallet option is hidden by owner decision D-171; the code is kept behind `WALLET_PAYMENTS_ENABLED`.)
 
 ## 2. Who uses it
 
@@ -46,7 +46,7 @@ There are no other sellers and no other staff roles.
 3. Our **checkout page (`/checkout/[slug]`)** shows: theme, price, a **coupon field**, and the payment method.
    - Applying a coupon shows the new price (our server checks the coupon).
    - Payment methods:
-     - **Card / international (Polar)** — always available.
+     - **Card (Polar)** — the only method while wallet payments are hidden (D-171). With one method the page shows the card checkout directly.
      - **Egyptian wallet (manual)** — shown **only** when the customer's country is Egypt and the owner has wallet payments turned on.
 4. **Card (Polar):** customer clicks **Continue to payment** → redirected to Polar → pays → returns to our
    **success page**. Polar tells our server by webhook; the server records the order and gives access.
@@ -55,7 +55,8 @@ There are no other sellers and no other staff roles.
 
 There is **no shopping cart**. One checkout = one theme.
 
-### 3.4 Pay with an Egyptian wallet (manual)
+### 3.4 Pay with an Egyptian wallet (manual) — HIDDEN (D-171)
+_Not live. Everything in sections 3.4 and 4.5 and every other wallet mention in this doc applies only if `WALLET_PAYMENTS_ENABLED` is turned on again. **Future: PayPal** may be added later (not decided, not built)._
 1. On the checkout page the customer chooses **Egyptian wallet**. The page shows:
    - the amount **in Egyptian pounds** (EGP), calculated from the USD price (after coupon) and the owner's exchange rate;
    - the owner's wallet accounts (e.g. Vodafone Cash number, InstaPay address) and instructions;

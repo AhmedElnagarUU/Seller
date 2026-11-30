@@ -59,7 +59,7 @@ flowchart TD
     OWN -- no --> CO["Our checkout page /checkout/slug<br/>coupon field, price summary"]
     CO --> M{"Payment method"}
     M -- "Card (everyone)" --> CARD["Pay on Polar"]
-    M -- "Wallet (Egypt only, if enabled)" --> WAL["Wallet page<br/>EGP amount + reference TS-XXXXXX"]
+    M -- "Wallet (hidden, D-171)" --> WAL["Wallet page<br/>EGP amount + reference TS-XXXXXX"]
     CARD --> WH["Polar webhook → order + ownership"]
     WAL --> TR["Customer transfers money<br/>Vodafone Cash / InstaPay"]
     TR --> UP["Uploads screenshot + phone number"]
@@ -100,7 +100,9 @@ sequenceDiagram
 
 ---
 
-## 4. Egyptian wallet payment (manual)
+## 4. Egyptian wallet payment (manual) — HIDDEN (D-171)
+
+> Not live. The code is kept behind `WALLET_PAYMENTS_ENABLED = false`. Polar card checkout is the only payment method. This diagram shows how it works if the switch is turned on again.
 
 ```mermaid
 sequenceDiagram

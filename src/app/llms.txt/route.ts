@@ -10,7 +10,7 @@ import type { ThemeCardDTO } from "@/features/themes/theme.types";
 export const dynamic = "force-dynamic";
 
 const SITE_SUMMARY =
-  "Bochke sells premium WordPress themes. A customer pays once per theme and gets every future version by download. Customers in Egypt can also pay with an Egyptian mobile wallet.";
+  "Bochke sells premium WordPress themes. A customer pays once per theme and gets every future version by download. Payment is by card through Polar.";
 
 type LlmsLink = { title: string; url: string; description: string };
 

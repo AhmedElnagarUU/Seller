@@ -16,6 +16,7 @@ import { CustomerWalletSection } from "@/features/users/components/admin/Custome
 import { DisableCustomerForm } from "@/features/users/components/admin/DisableCustomerForm";
 import { EnableCustomerForm } from "@/features/users/components/admin/EnableCustomerForm";
 import { getCustomerForAdmin } from "@/features/users/customer-admin.service";
+import { WALLET_PAYMENTS_ENABLED } from "@/features/wallet-payments/wallet-payment.constants";
 
 export const metadata: Metadata = {
   title: "Customer · Bochke",
@@ -50,10 +51,12 @@ export default async function AdminCustomerPage({ params }: AdminCustomerPagePro
         <Heading level={2}>Orders</Heading>
         <CustomerOrdersSection orders={page.orders} />
       </Stack>
-      <Stack>
-        <Heading level={2}>Wallet payments</Heading>
-        <CustomerWalletSection payments={page.walletPayments} />
-      </Stack>
+      {WALLET_PAYMENTS_ENABLED ? (
+        <Stack>
+          <Heading level={2}>Wallet payments</Heading>
+          <CustomerWalletSection payments={page.walletPayments} />
+        </Stack>
+      ) : null}
       <Stack>
         <Heading level={2}>Feedback</Heading>
         <CustomerFeedbackSection feedback={page.feedback} />

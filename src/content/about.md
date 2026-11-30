@@ -12,7 +12,7 @@ When a theme you own has a new version, we email you the changelog and you downl
 
 ## How you can pay
 
-Card payments work from anywhere in the world. Customers in Egypt can also pay with an Egyptian mobile wallet: you send the transfer, upload a screenshot, and the payment is approved by hand. You get an email when it is approved or if there is a problem with it.
+You pay by card, from anywhere in the world. Payments are handled by Polar, our payment provider. You get access to your theme as soon as the payment is confirmed.
 
 ## Custom work
 

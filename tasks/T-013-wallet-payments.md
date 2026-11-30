@@ -1,3 +1,5 @@
+> **HIDDEN by owner decision D-171 (2026-11-30).** The wallet code described here is kept but switched off by `WALLET_PAYMENTS_ENABLED = false`. Do not extend it unless the owner turns it back on.
+
 # T-013: Settings and Egyptian wallet payments (manual transfer, admin review)
 
 - Depends on: T-001 – T-012

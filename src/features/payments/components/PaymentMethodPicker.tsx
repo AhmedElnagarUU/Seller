@@ -17,6 +17,14 @@ type PaymentMethodPickerProps = {
 
 // The ways to pay: always the card, and the Egyptian wallet when the customer can use it.
 export function PaymentMethodPicker({ slug, couponCode, wallet }: PaymentMethodPickerProps) {
+  if (wallet === null) {
+    // Only one way to pay: nothing to choose, show the card checkout.
+    return (
+      <Card>
+        <CardCheckoutForm slug={slug} couponCode={couponCode} />
+      </Card>
+    );
+  }
   return (
     <Stack>
       <Card>
@@ -25,15 +33,13 @@ export function PaymentMethodPicker({ slug, couponCode, wallet }: PaymentMethodP
           <CardCheckoutForm slug={slug} couponCode={couponCode} />
         </Stack>
       </Card>
-      {wallet ? (
-        <Card>
-          <Stack>
-            <Heading level={3}>Pay with an Egyptian wallet</Heading>
-            <Text>{`You pay ${formatPrice(wallet.amountEgp * PIASTERS_PER_POUND, "egp")}.`}</Text>
-            <WalletStartForm slug={slug} couponCode={couponCode} />
-          </Stack>
-        </Card>
-      ) : null}
+      <Card>
+        <Stack>
+          <Heading level={3}>Pay with an Egyptian wallet</Heading>
+          <Text>{`You pay ${formatPrice(wallet.amountEgp * PIASTERS_PER_POUND, "egp")}.`}</Text>
+          <WalletStartForm slug={slug} couponCode={couponCode} />
+        </Stack>
+      </Card>
     </Stack>
   );
 }

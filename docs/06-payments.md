@@ -1,12 +1,16 @@
 # 06 — Payments
 
 How customers pay, how we record payments, and how refunds work.
-There are **two payment methods**:
+There is **one live payment method** (Polar card). The Egyptian wallet is **hidden** by owner decision D-171: its code stays behind `WALLET_PAYMENTS_ENABLED` (`false`) and everything about it below applies only if the switch is turned on again.
+
+**Future: PayPal** may be added later. It is not decided and there is no code for it.
+
+The two methods:
 
 | Method | Who can use it | How it works | Currency |
 |---|---|---|---|
 | **Card** (Polar) | Everyone | Polar's hosted checkout. Polar tells us by webhook. Automatic. | USD |
-| **Egyptian wallet** | Customers with `country = "EG"`, when enabled in settings | Customer transfers money by hand and uploads proof. Admin approves. Manual (D-100). | EGP |
+| **Egyptian wallet** (HIDDEN, D-171) | Customers with `country = "EG"`, when enabled in settings | Customer transfers money by hand and uploads proof. Admin approves. Manual (D-100). | EGP |
 
 Related docs: data in `03-data-model.md` (orders 7, ownerships 8, coupons 9, walletPayments 10, webhookEvents 16),
 emails in `09-emails.md`, pages in `05-pages.md`.

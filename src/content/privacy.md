@@ -8,14 +8,13 @@ Effective date: [EFFECTIVE DATE]
 |---|---|
 | Name, email, password (stored only as a secure hash) | To create and run your account and log you in |
 | Google account name and email (if you sign in with Google) | To log you in |
-| Country | To show the right payment methods and for tax and payment checks |
+| Country | For tax and payment checks |
 | Orders (theme, price, date, coupon, payment status, payment provider IDs) | To deliver your purchase and keep records |
-| Egyptian wallet payment details: the phone number you paid from, the transaction ID (if you give it), and your screenshot of the transfer | To check and approve your wallet payment |
 | Download records (which theme and version you downloaded, and when) | To enforce download limits and count downloads |
 | Favorites and followed categories | To send you the notifications you chose |
 | Notifications we sent you | To show them in your account |
 | Feedback you send and our replies | To answer you |
-| Activity log (for example: you registered, an order was paid or refunded, a wallet payment was approved) | To run the store, find problems, and prevent fraud |
+| Activity log (for example: you registered, an order was paid or refunded) | To run the store, find problems, and prevent fraud |
 | Login session data | To keep you logged in and keep your account safe |
 
 We do not see or store your full card number. Card details go directly to Polar.
@@ -37,7 +36,7 @@ We use these companies to run the store. They process data for us:
 |---|---|---|
 | Polar | Takes card payments, acts as Merchant of Record, handles sales tax/VAT, sends receipts | Name, email, country, payment details, order |
 | MongoDB Atlas | Database | All account and order data |
-| Cloudflare | CDN and R2 file storage (theme files, images, wallet screenshots, backups) | Files you upload, theme downloads, technical request data |
+| Cloudflare | CDN and R2 file storage (theme files, images, backups) | Files you upload, theme downloads, technical request data |
 | Resend | Sends emails | Your email address, name, email content |
 | Google | "Sign in with Google" | Basic profile data, only if you use Google sign-in |
 | DigitalOcean | Server hosting | All data processed by the site |
@@ -56,13 +55,12 @@ We use **one cookie**: a login session cookie. It is needed to keep you logged i
 
 | Data | Kept for |
 |---|---|
-| Account, orders, ownership, feedback, wallet payment records | While your account exists, and as long as we must keep records by law [OWNER: confirm period, e.g. tax records] |
+| Account, orders, ownership, feedback | While your account exists, and as long as we must keep records by law [OWNER: confirm period, e.g. tax records] |
 | Activity log | 1 year |
 | Notifications | 1 year |
 | Payment webhook event records (technical IDs only, no payment details) | 90 days |
 | Database backups | 30 days |
 | Download records | 1 year, then deleted automatically |
-| Wallet payment screenshots | 1 year, then deleted automatically (the payment record itself stays with your orders) |
 
 After you ask us to delete your account, data may stay in backups until they expire (30 days).
 
