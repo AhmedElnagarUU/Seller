@@ -116,9 +116,8 @@ export function StoreHeader({ accountSlot }: StoreHeaderProps) {
               {link.label}
             </Link>
           ))}
-          <div className="flex flex-wrap items-center gap-4 pt-8 text-base">
-            {accountSlot}
-          </div>
+          {/* Rendered only while open, so the page never holds two copies of the account slot. */}
+          {isMenuOpen ? <div className="flex flex-wrap items-center gap-4 pt-8 text-base">{accountSlot}</div> : null}
         </nav>
       </div>
     </header>

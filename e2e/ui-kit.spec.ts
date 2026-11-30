@@ -13,10 +13,11 @@ test.describe("e2e ui kit", () => {
     await expect(page.getByRole("alert").filter({ hasText: "Something went wrong" })).toBeVisible();
   });
 
-  test("primary button uses the primary token color", async ({ page }) => {
+  // D-170: the primary button is inverted (off-white --color-invert background, dark text).
+  test("primary button uses the invert token color", async ({ page }) => {
     await page.goto("/dev/ui");
     const button = page.getByRole("button", { name: "Primary" });
-    await expect(button).toHaveCSS("background-color", "rgb(79, 70, 229)");
+    await expect(button).toHaveCSS("background-color", "rgb(255, 255, 255)");
   });
 
   test("text field shows its error", async ({ page }) => {

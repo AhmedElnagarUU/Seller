@@ -118,7 +118,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Env file for the build (placeholder CI values from the workflow env, never real keys)
-        run: env | grep -E '^(APP_URL|MONGODB_URI|S3_|PUBLIC_IMAGES_BASE_URL|ENABLE_DEV_PAGES|APP_ENV|PAYMENT_PROVIDER|CRON_SECRET|BETTER_AUTH_|GOOGLE_|ADMIN_EMAILS|EMAIL_|SUPPORT_EMAIL)=' > "$RUNNER_TEMP/app.env"
+        run: env | grep -E '^(APP_URL|MONGODB_URI|S3_[A-Z_]+|PUBLIC_IMAGES_BASE_URL|ENABLE_DEV_PAGES|APP_ENV|PAYMENT_PROVIDER|CRON_SECRET|BETTER_AUTH_[A-Z_]+|GOOGLE_[A-Z_]+|ADMIN_EMAILS|EMAIL_[A-Z_]+|SUPPORT_EMAIL)=' > "$RUNNER_TEMP/app.env"
       - uses: docker/setup-buildx-action@v3
       - name: Build image
         uses: docker/build-push-action@v6
