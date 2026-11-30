@@ -154,7 +154,10 @@ describe("startWalletPayment", () => {
 
 ## 9. CI — GitHub Actions (D-132)
 
-File `.github/workflows/ci.yml`, runs on every Pull Request and on pushes to `main`:
+File `.github/workflows/ci.yml`, runs on every push to any branch (a PR shows the result of its latest commit)
+and by hand from the Actions tab. A newer push to the same branch cancels the older run.
+It has three parallel jobs: **Lint, types, styles** (steps 2–5), **Unit tests** (step 6) and **Build and E2E** (steps 7–8).
+When E2E fails, the Playwright report (screenshots, traces) is saved as the `playwright-report` artifact for 7 days.
 
 ```
 1. Install          pnpm install --frozen-lockfile

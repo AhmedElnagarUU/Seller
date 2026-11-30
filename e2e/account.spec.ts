@@ -17,7 +17,7 @@ test.describe("e2e account", () => {
     await mongoose.disconnect();
   });
 
-  test("the overview shows the stats and the Egypt card", async ({ page }) => {
+  test("the overview shows the stats", async ({ page }) => {
     await registerAs(page, CUSTOMER_EMAIL, "EG");
 
     await page.goto("/account");
@@ -25,8 +25,6 @@ test.describe("e2e account", () => {
     await expect(page.getByRole("heading", { name: "Hi E2E Person" })).toBeVisible();
     await expect(page.getByText("Themes owned")).toBeVisible();
     await expect(page.getByText("Unread notifications", { exact: true })).toBeVisible();
-    await expect(page.getByText("Wallet payments waiting")).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Pay with Vodafone Cash or InstaPay" })).toBeVisible();
     await expect(page.getByText("Please confirm your email address.")).toBeVisible();
   });
 

@@ -284,6 +284,6 @@ The owner or planner answers it, updates the relevant doc, then marks it answere
 - Asked by: Claude (implementing agent)
 - Question: `WALLET_PAYMENTS_ENABLED` is `false`, so `e2e/wallet.spec.ts` cannot run (checkout shows no wallet option and the wallet pages return 404). Also affected: `e2e/account.spec.ts` ("the overview shows the stats and the Egypt card" expects "Wallet payments waiting" and "Pay with Vodafone Cash or InstaPay") and `e2e/admin-orders.spec.ts` (uses `/admin/orders?method=wallet` and wallet orders; the admin orders pages still work for old wallet orders, so this one may only partly be affected). I did not delete, skip or change any of them.
 - Options I see: A) keep them as they are and run them only when the switch is on. B) the owner allows a test-only way to turn the switch on for e2e (needs a decision: it must not be an env variable unless you say so). C) update the account spec to expect no wallet text, and park the wallet spec until the wallet returns.
-- Status: OPEN
-- Answer:
+- Status: ANSWERED
+- Answer: Owner (2026-11-30): remove the wallet e2e tests. Deleted `e2e/wallet.spec.ts` and `e2e/admin-orders.spec.ts` (its tests seed a wallet order and test the wallet-only "Mark as refunded"), and removed the wallet checks from `e2e/account.spec.ts`. Wallet unit tests stay, because the wallet code is kept and they still pass.
 - Doc updated:
